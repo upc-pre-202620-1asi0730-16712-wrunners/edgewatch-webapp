@@ -20,7 +20,10 @@ export class EquipmentApi extends BaseApi {
     }
 
     getHvofSystemsByOrganizationId(organizationId) {
-        return this.#hvofSystemsEndpoint.getAllBy({organizationId});
+        const url = this.#hvofSystemsEndpoint.endpointPath + "/by-organization";
+
+        return this.#hvofSystemsEndpoint.http.post(url, {organizationId: organizationId});
+        // return this.#hvofSystemsEndpoint.getAllBy({organizationId});
     }
 
     getHvofSystemById(id) {
@@ -70,7 +73,9 @@ export class EquipmentApi extends BaseApi {
     }
 
     getRecipesBySystemId(hvofSystemId) {
-        return this.#recipesEndpoint.getAllBy({hvofSystemId});
+        const url = this.#recipesEndpoint.endpointPath + "/by-hvof-system";
+
+        return this.#recipesEndpoint.http.post(url, { hvofSystemId });
     }
 
     getRecipeById(id) {
