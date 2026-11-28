@@ -49,12 +49,10 @@ export class IamApi extends BaseApi {
         return this.#organizationsEndpoint.getById(id);
     }
 
-    getUsersByOrganizationId(organizationId) {
+    getUsers(organizationId) {
         const url = this.#usersEndpoint.endpointPath + "/by-organization";
 
         return this.#usersEndpoint.http.post(url, { organizationId });
-
-        // return this.#usersEndpoint.getAllBy({ organizationId });
     }
 
     /** PUT /users/{id}/roles with [{roleId}] */
