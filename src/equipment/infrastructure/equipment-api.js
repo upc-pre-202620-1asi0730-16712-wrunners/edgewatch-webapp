@@ -19,11 +19,9 @@ export class EquipmentApi extends BaseApi {
         this.#recipesEndpoint = new BaseEndpoint(this, recipesEndpointPath);
     }
 
-    getHvofSystemsByOrganizationId(organizationId) {
-        const url = this.#hvofSystemsEndpoint.endpointPath + "/by-organization";
-
-        return this.#hvofSystemsEndpoint.http.post(url, {organizationId: organizationId});
-        // return this.#hvofSystemsEndpoint.getAllBy({organizationId});
+    /** GET /hvof-systems: systems of the signed-in organization (resolved from the token). */
+    getHvofSystems() {
+        return this.#hvofSystemsEndpoint.getAll();
     }
 
     getHvofSystemById(id) {
@@ -72,10 +70,9 @@ export class EquipmentApi extends BaseApi {
         return this.#hvofSystemsEndpoint.updateNested(hvofSystemId, `controllers/${controllerId}`, resource);
     }
 
+    /** GET /hvof-systems/{id}/recipes */
     getRecipesBySystemId(hvofSystemId) {
-        const url = this.#recipesEndpoint.endpointPath + "/by-hvof-system";
-
-        return this.#recipesEndpoint.http.post(url, { hvofSystemId });
+        return this.#hvofSystemsEndpoint.getNested(hvofSystemId, "recipes");
     }
 
     getRecipeById(id) {

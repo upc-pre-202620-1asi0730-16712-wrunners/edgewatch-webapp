@@ -1,7 +1,7 @@
-import { BaseApi } from "@/shared/infrastructure/base-api.js";
-import { BaseEndpoint } from "@/shared/infrastructure/base-endpoint.js";
-import { SignUpAssembler } from "@/iam/infrastructure/sign-up.assembler.js";
-import { SignInAssembler } from "@/iam/infrastructure/sign-in.assembler.js";
+import {BaseApi} from "@/shared/infrastructure/base-api.js";
+import {BaseEndpoint} from "@/shared/infrastructure/base-endpoint.js";
+import {SignUpAssembler} from "@/iam/infrastructure/sign-up.assembler.js";
+import {SignInAssembler} from "@/iam/infrastructure/sign-in.assembler.js";
 
 const usersEndpointPath = import.meta.env.VITE_USERS_ENDPOINT_PATH;
 const tokensEndpointPath = import.meta.env.VITE_TOKENS_ENDPOINT_PATH;
@@ -49,14 +49,13 @@ export class IamApi extends BaseApi {
         return this.#organizationsEndpoint.getById(id);
     }
 
-    getUsers(organizationId) {
-        const url = this.#usersEndpoint.endpointPath + "/by-organization";
-
-        return this.#usersEndpoint.http.post(url, { organizationId });
+    /** GET /users: users of the signed-in organization (resolved from the token). */
+    getUsers() {
+        return this.#usersEndpoint.getAll();
     }
 
     /** PUT /users/{id}/roles with [{roleId}] */
     updateUserRoles(userId, roleIds) {
-        return this.#usersEndpoint.updateNested(userId, "roles", { roleIds });
+        return this.#usersEndpoint.updateNested(userId, "roles", {roleIds});
     }
 }
