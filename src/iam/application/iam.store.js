@@ -95,7 +95,7 @@ const useIamStore = defineStore("iam", () => {
     function fetchUsersAndRoles() {
         if (!organizationId.value) return;
         iamApi.getRoles().then(r => { roles.value = RoleAssembler.toEntitiesFromResponse(r); });
-        iamApi.getUsersByOrganizationId(organizationId.value).then(r => { users.value = UserAssembler.toEntitiesFromResponse(r); });
+        iamApi.getUsers().then(r => { users.value = UserAssembler.toEntitiesFromResponse(r); });
     }
 
     function roleName(roleId) {
