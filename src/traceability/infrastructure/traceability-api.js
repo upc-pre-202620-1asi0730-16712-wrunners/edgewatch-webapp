@@ -22,7 +22,9 @@ export class TraceabilityApi extends BaseApi {
     }
 
     getCustomersByOrganizationId(id) {
-        return this.#customersEndpoint.getAllBy({supplierOrganizationId: id});
+        const url = this.#customersEndpoint.endpointPath + "/by-organization";
+
+        return this.#customersEndpoint.http.post(url, {supplierOrganizationId: id});
     }
 
     getCustomerById(id) {
@@ -62,7 +64,9 @@ export class TraceabilityApi extends BaseApi {
     }
 
     getRecuperationsByOrganizationId(id) {
-        return this.#recuperationsEndpoint.getAllBy({supplierOrganizationId: id});
+        const url = this.#recuperationsEndpoint.endpointPath + "/by-organization";
+
+        return this.#recuperationsEndpoint.http.post(url, {supplierOrganizationId: id});
     }
 
     getRecuperationById(id) {
