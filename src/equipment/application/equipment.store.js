@@ -35,7 +35,7 @@ const useEquipmentStore = defineStore("equipment", () => {
     function fetchHvofSystems() {
         const organizationId = useIamStore().organizationId;
         if (!organizationId) return Promise.resolve([]);
-        return equipmentApi.getHvofSystemsByOrganizationId(organizationId).then(response => {
+        return equipmentApi.getHvofSystems().then(response => {
             hvofSystems.value = HvofSystemAssembler.toEntitiesFromResponse(response);
             hvofSystemsLoaded.value = true;
             return hvofSystems.value;
