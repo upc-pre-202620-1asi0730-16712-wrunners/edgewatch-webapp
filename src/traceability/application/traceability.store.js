@@ -32,7 +32,7 @@ const useTraceabilityStore = defineStore("traceability", () => {
     function fetchCustomers() {
         const organizationId = useIamStore().organizationId;
         if (!organizationId) return Promise.resolve();
-        return traceabilityApi.getCustomersByOrganizationId(organizationId).then(response => {
+        return traceabilityApi.getCustomers().then(response => {
             customers.value = CustomerAssembler.toEntitiesFromResponse(response);
             customersLoaded.value = true;
         }).catch(error => { errors.value.push(error); return null; });
@@ -113,7 +113,7 @@ const useTraceabilityStore = defineStore("traceability", () => {
     function fetchRecuperations() {
         const organizationId = useIamStore().organizationId;
         if (!organizationId) return Promise.resolve();
-        return traceabilityApi.getRecuperationsByOrganizationId(organizationId).then(response => {
+        return traceabilityApi.getRecuperations().then(response => {
             recuperations.value = RecuperationAssembler.toEntitiesFromResponse(response);
             recuperationsLoaded.value = true;
         }).catch(error => { errors.value.push(error); return null; });

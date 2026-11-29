@@ -21,10 +21,9 @@ export class TraceabilityApi extends BaseApi {
         this.#recuperationsEndpoint = new BaseEndpoint(this, recuperationsEndpointPath);
     }
 
-    getCustomersByOrganizationId(id) {
-        const url = this.#customersEndpoint.endpointPath + "/by-organization";
-
-        return this.#customersEndpoint.http.post(url, {supplierOrganizationId: id});
+    /** GET /customers: customers of the signed-in organization (resolved from the token). */
+    getCustomers() {
+        return this.#customersEndpoint.getAll();
     }
 
     getCustomerById(id) {
@@ -59,14 +58,19 @@ export class TraceabilityApi extends BaseApi {
         return this.#componentsEndpoint.update(resource.id, resource);
     }
 
+    /** GET /recuperations: recuperations of the signed-in organization (resolved from the token). */
     getRecuperations() {
         return this.#recuperationsEndpoint.getAll();
     }
 
-    getRecuperationsByOrganizationId(id) {
-        const url = this.#recuperationsEndpoint.endpointPath + "/by-organization";
+    /** GET /customers/{id}/components */
+    getComponentsByCustomerId(customerId) {
+        return this.#customersEndpoint.getNested(customerId, "components");
+    }
 
-        return this.#recuperationsEndpoint.http.post(url, {supplierOrganizationId: id});
+    /** GET /customers/{id}/recuperations */
+    getRecuperationsByCustomerId(customerId) {
+        return this.#customersEndpoint.getNested(customerId, "recuperations");
     }
 
     getRecuperationById(id) {
