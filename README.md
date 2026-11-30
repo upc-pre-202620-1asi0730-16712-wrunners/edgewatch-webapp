@@ -22,7 +22,6 @@ Frontend Web Application of **EdgeWatch**, the platform by **WebRunners** for th
 
 ```bash
 npm install
-npm run api   # Fake API (json-server) on http://localhost:3000/api/v1 — only Billing still uses it
 npm run dev   # Vite development server on http://localhost:5173
 ```
 
@@ -34,7 +33,6 @@ The application consumes the **EdgeWatch Platform** REST API (`edgewatch-platfor
 | Script | Description |
 |---|---|
 | `npm run dev` | Starts the Vite development server |
-| `npm run api` | Starts the Fake API with json-server, exposing the resources under `/api/v1` |
 | `npm run build` | Builds the production bundle in `dist` |
 | `npm run preview` | Serves the production bundle locally |
 

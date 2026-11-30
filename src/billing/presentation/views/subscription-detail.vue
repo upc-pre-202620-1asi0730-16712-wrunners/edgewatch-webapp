@@ -22,16 +22,28 @@ onMounted(() => store.load());
           <dt class="col-5 text-color-secondary">{{ t('billing.valid-until') }}</dt><dd class="col-7 m-0">{{ fmt(store.subscription.endDate) }}</dd>
           <dt class="col-5 text-color-secondary">{{ t('billing.status') }}</dt>
           <dd class="col-7 m-0 flex flex-wrap gap-2">
-            <pv-tag :value="store.subscription.status" severity="success"/>
-            <pv-tag :value="t('billing.days-left', {days: store.subscription.daysToExpiry})" :severity="store.subscription.daysToExpiry < 30 ? 'danger' : 'secondary'"/>
-            <pv-tag v-if="store.subscription.daysToExpiry < 30" :value="t('billing.expiring-soon')" severity="danger"/>
+            <pv-tag :value="t('billing.status-option.' + store.subscription.status)" severity="success"/>
+            <pv-tag :value="t('billing.days-left', {days: store.subscription.daysToExpiry})" :severity="store.subscription.isExpiringSoon ? 'danger' : 'secondary'"/>
+            <pv-tag v-if="store.subscription.isExpiringSoon" :value="t('billing.expiring-soon')" severity="danger"/>
           </dd>
         </dl>
       </template>
     </pv-card>
-    <template v-else>
+    <template v-else-if="store.loaded">
       <p>{{ t('billing.none') }}</p>
       <pv-button :label="t('billing.choose')" icon="pi pi-credit-card" @click="router.push({name: 'billing-plans'})"/>
     </template>
+    <pv-button v-if="store.subscription" :label="t('billing.change-plan')" icon="pi pi-arrow-right-arrow-left" outlined class="mt-3" @click="router.push({name: 'billing-plans'})"/>
+
+    <h2 class="mt-5 text-xl font-semibold text-color">{{ t('billing.history') }}</h2>
+    <pv-data-table :value="store.subscriptions" :loading="!store.loaded" striped-rows class="max-w-50rem">
+      <template #empty>{{ t('billing.none') }}</template>
+      <pv-column :header="t('billing.plan')"><template #body="{ data }">{{ store.plans.find(p => p.id === data.planId)?.name ?? '#' + data.planId }}</template></pv-column>
+      <pv-column :header="t('billing.valid-from')"><template #body="{ data }">{{ fmt(data.startDate) }}</template></pv-column>
+      <pv-column :header="t('billing.valid-until')"><template #body="{ data }">{{ fmt(data.endDate) }}</template></pv-column>
+      <pv-column :header="t('billing.status')">
+        <template #body="{ data }"><pv-tag :value="t('billing.status-option.' + data.status)" :severity="{ACTIVE: 'success', EXPIRED: 'danger', CANCELLED: 'secondary'}[data.status]"/></template>
+      </pv-column>
+    </pv-data-table>
   </section>
 </template>

@@ -470,7 +470,14 @@
     "days-left": "{days} days left",
     "expiring-soon": "Expiring soon",
     "none": "Your organization has no active subscription yet.",
-    "choose": "Choose a plan"
+    "choose": "Choose a plan",
+    "status-option": {
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "CANCELLED": "Cancelled"
+    },
+    "history": "Subscription history",
+    "change-plan": "Change plan"
   },
   "common": {
     "view": "View",

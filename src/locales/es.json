@@ -470,7 +470,14 @@
     "days-left": "Quedan {days} días",
     "expiring-soon": "Próxima a vencer",
     "none": "Tu organización aún no tiene una suscripción activa.",
-    "choose": "Elegir un plan"
+    "choose": "Elegir un plan",
+    "status-option": {
+      "ACTIVE": "Activa",
+      "EXPIRED": "Vencida",
+      "CANCELLED": "Cancelada"
+    },
+    "history": "Historial de suscripciones",
+    "change-plan": "Cambiar de plan"
   },
   "common": {
     "view": "Ver",
