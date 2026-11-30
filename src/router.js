@@ -6,6 +6,7 @@ import faultDiagnosisRoutes from "@/fault-diagnosis/presentation/fault-diagnosis
 import reportingRoutes from "@/reporting/presentation/reporting-routes.js";
 import iamRoutes from "@/iam/presentation/iam-routes.js";
 import billingRoutes from "@/billing/presentation/billing-routes.js";
+import notificationsRoutes from "@/notifications/presentation/notifications-routes.js";
 import {authenticationGuard} from "@/iam/infrastructure/authentication.guard.js";
 
 const home = () => import("@/shared/presentation/views/home.vue");
@@ -26,6 +27,7 @@ const routes = [
     {path: "/reporting",          name: "reporting",          meta: {requiresSupplier: true}, children: reportingRoutes},
     {path: "/iam",                name: "iam",                children: iamRoutes},
     {path: "/billing",            name: "billing",            children: billingRoutes},
+    {path: "/notifications",      name: "notifications",      children: notificationsRoutes},
     {path: "/",                   name: "default",            redirect: "/home"},
     {path: "/:pathMatch(.*)*",    name: "not-found",          component: pageNotFound,  meta: {title: "Page Not Found"}}
 ];

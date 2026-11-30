@@ -12,7 +12,9 @@
     "fault-cases": "Casos de falla",
     "quick-start": "Puesta en marcha",
     "generated-reports": "Reportes",
-    "report-templates": "Plantillas de reporte"
+    "report-templates": "Plantillas de reporte",
+    "alerts": "Alertas",
+    "notification-preferences": "Notificaciones"
   },
   "home": {
     "title": "Bienvenido a EdgeWatch",
@@ -845,5 +847,59 @@
       "PROPOSED": "Propuesto",
       "CONFIRMED": "Confirmado"
     }
+  },
+  "alerts": {
+    "title": "Alertas",
+    "pending": "{count} alertas pendientes",
+    "none-pending": "Sin alertas pendientes.",
+    "see-all": "Ver todas",
+    "preferences": "Preferencias",
+    "all-statuses": "Todos los estados",
+    "all-severities": "Todas las severidades",
+    "empty": "No hay alertas para tus roles.",
+    "generated-at": "Generada",
+    "severity": "Severidad",
+    "type": "Tipo",
+    "alert": "Alerta",
+    "source": "Origen",
+    "email": "Correo",
+    "status": "Estado",
+    "attend": "Marcar como atendida",
+    "severity-option": {
+      "WARNING": "Advertencia",
+      "CRITICAL": "Crítica"
+    },
+    "status-option": {
+      "GENERATED": "Pendiente",
+      "ATTENDED": "Atendida"
+    },
+    "type-option": {
+      "PARAMETER_DEVIATION": "Parámetro fuera de rango",
+      "CRITICAL_FAULT": "Falla crítica",
+      "RECURRING_PATTERN": "Patrón recurrente",
+      "PREMATURE_FAILURE": "Falla prematura"
+    },
+    "source-option": {
+      "SPRAY_SESSION": "Sesión",
+      "FAULT_CASE": "Caso de falla",
+      "COMPONENT": "Componente",
+      "HVOF_SYSTEM": "Sistema HVOF"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "No enviado",
+      "SENT": "Enviado",
+      "FAILED": "Falló",
+      "NOT_CONFIGURED": "Mailchimp no configurado"
+    }
+  },
+  "notification-preferences": {
+    "title": "Preferencias de notificación",
+    "hint": "Elige qué alertas recibes y por qué canal. Los correos se envían por Mailchimp cuando la plataforma lo tiene configurado.",
+    "channels": "Canales",
+    "in-app": "En la plataforma (campana)",
+    "email": "Por correo",
+    "minimum-email-severity": "Severidad mínima para correo",
+    "types": "Tipos de alerta",
+    "saved": "Preferencias guardadas."
   }
 }

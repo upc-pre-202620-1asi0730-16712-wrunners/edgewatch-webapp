@@ -12,7 +12,9 @@
     "fault-cases": "Fault Cases",
     "quick-start": "Quick Start",
     "generated-reports": "Reports",
-    "report-templates": "Report Templates"
+    "report-templates": "Report Templates",
+    "alerts": "Alerts",
+    "notification-preferences": "Notifications"
   },
   "home": {
     "title": "Welcome to EdgeWatch",
@@ -845,5 +847,59 @@
       "PROPOSED": "Proposed",
       "CONFIRMED": "Confirmed"
     }
+  },
+  "alerts": {
+    "title": "Alerts",
+    "pending": "{count} pending alerts",
+    "none-pending": "No pending alerts.",
+    "see-all": "See all",
+    "preferences": "Preferences",
+    "all-statuses": "All statuses",
+    "all-severities": "All severities",
+    "empty": "No alerts for your roles.",
+    "generated-at": "Generated",
+    "severity": "Severity",
+    "type": "Type",
+    "alert": "Alert",
+    "source": "Source",
+    "email": "E-mail",
+    "status": "Status",
+    "attend": "Mark as attended",
+    "severity-option": {
+      "WARNING": "Warning",
+      "CRITICAL": "Critical"
+    },
+    "status-option": {
+      "GENERATED": "Pending",
+      "ATTENDED": "Attended"
+    },
+    "type-option": {
+      "PARAMETER_DEVIATION": "Parameter out of range",
+      "CRITICAL_FAULT": "Critical fault",
+      "RECURRING_PATTERN": "Recurring pattern",
+      "PREMATURE_FAILURE": "Premature failure"
+    },
+    "source-option": {
+      "SPRAY_SESSION": "Session",
+      "FAULT_CASE": "Fault case",
+      "COMPONENT": "Component",
+      "HVOF_SYSTEM": "HVOF system"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "Not sent",
+      "SENT": "Sent",
+      "FAILED": "Failed",
+      "NOT_CONFIGURED": "Mailchimp not configured"
+    }
+  },
+  "notification-preferences": {
+    "title": "Notification preferences",
+    "hint": "Choose which alerts you receive and through which channel. E-mails are sent through Mailchimp when the platform has it configured.",
+    "channels": "Channels",
+    "in-app": "In the platform (bell)",
+    "email": "By e-mail",
+    "minimum-email-severity": "Minimum severity for e-mail",
+    "types": "Alert types",
+    "saved": "Preferences saved."
   }
 }
