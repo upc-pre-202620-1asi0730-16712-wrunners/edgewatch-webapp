@@ -179,7 +179,8 @@
     "error": {
       "required": "This field is required"
     },
-    "change-status": "Change status"
+    "change-status": "Change status",
+    "tab-sessions": "Sessions"
   },
   "controllers": {
     "number": "#",
@@ -623,7 +624,9 @@
       "open": "Open",
       "acknowledged": "Acknowledged",
       "resolved": "Resolved"
-    }
+    },
+    "only-recurring": "Only recurring patterns",
+    "recurring": "Recurring: {count} in {days} d"
   },
   "fault-rules": {
     "title": "Fault Rules",
@@ -960,5 +963,21 @@
       "MACHINE_MODEL": "Machine model",
       "COMPONENT_TYPE": "Component type"
     }
+  },
+  "session-history": {
+    "ended-at": "Ended"
+  },
+  "fault-frequency": {
+    "title": "Fault frequency",
+    "subtitle": "Fault cases by HVOF system, parameter and band in the period, most frequent first.",
+    "export": "Export CSV",
+    "empty": "No fault cases in the period.",
+    "cases": "Cases",
+    "open": "Open",
+    "recurring": "Recurring",
+    "first": "First",
+    "last": "Last",
+    "see-cases": "See cases",
+    "chart": "Top 10"
   }
 }

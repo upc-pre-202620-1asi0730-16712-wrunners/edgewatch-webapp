@@ -7,6 +7,7 @@ import useEquipmentStore from "@/equipment/application/equipment.store.js";
 import useIamStore from "@/iam/application/iam.store.js";
 import {ROLE} from "@/iam/domain/model/role.entity.js";
 import {HVOF_SYSTEM_STATUSES} from "@/equipment/domain/model/hvof-system.entity.js";
+import SystemSessionHistory from "@/process-monitoring/presentation/components/system-session-history.vue";
 
 const {t} = useI18n();
 const route = useRoute();
@@ -73,6 +74,7 @@ onMounted(() => store.fetchAll());
           <pv-tab value="controllers">{{ t('hvof-system.tab-controllers') }}</pv-tab>
           <pv-tab value="subsystems">{{ t('hvof-system.tab-subsystems') }}</pv-tab>
           <pv-tab value="recipes">{{ t('hvof-system.tab-recipes') }}</pv-tab>
+          <pv-tab value="sessions">{{ t('hvof-system.tab-sessions') }}</pv-tab>
         </pv-tab-list>
         <pv-tab-panels>
           <pv-tab-panel value="controllers">
@@ -160,6 +162,9 @@ onMounted(() => store.fetchAll());
               </pv-data-table>
               <pv-button v-if="iam.hasRole(ROLE.ORG_ADMIN, ROLE.QUALITY_ENGINEER)" :label="t('recipes.new')" icon="pi pi-plus" @click="newRecipe"/>
             </div>
+          </pv-tab-panel>
+          <pv-tab-panel value="sessions">
+            <system-session-history :hvof-system-id="systemId"/>
           </pv-tab-panel>
         </pv-tab-panels>
       </pv-tabs>

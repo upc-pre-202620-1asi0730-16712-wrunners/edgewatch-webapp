@@ -8,7 +8,8 @@ export class FaultCase {
     constructor({
                     id = null, organizationId = null, spraySessionId = null, hvofSystemId = null, parameter = "", band = "warning",
                     value = 0, epochMillis = 0, probableCause = "", recommendedAction = "", status = "open",
-                    acknowledgedBy = null, acknowledgedAt = null, resolvedBy = null, resolvedAt = null, resolutionNotes = null
+                    acknowledgedBy = null, acknowledgedAt = null, resolvedBy = null, resolvedAt = null, resolutionNotes = null,
+                    recurring = false, occurrencesInPeriod = 0, recurrencePeriodDays = 0
                 }) {
         this.id = id;
         this.organizationId = organizationId;
@@ -26,6 +27,9 @@ export class FaultCase {
         this.resolvedBy = resolvedBy;
         this.resolvedAt = resolvedAt;
         this.resolutionNotes = resolutionNotes;
+        this.recurring = recurring;
+        this.occurrencesInPeriod = occurrencesInPeriod;
+        this.recurrencePeriodDays = recurrencePeriodDays;
     }
 
     get isOpen() {
