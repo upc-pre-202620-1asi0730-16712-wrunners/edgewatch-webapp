@@ -25,13 +25,14 @@ const groups = computed(() => [
   ]},
   {label: t("nav.group.traceability"), options: [
     {label: t("option.recuperations"),  to: "/traceability/recuperations",        icon: "pi pi-wrench",               visible: iam.isSupplier},
-    {label: t("option.components"),     to: "/traceability/components",           icon: "pi pi-box",                  visible: iam.isSupplier},
+    {label: t("option.components"),     to: "/traceability/components",           icon: "pi pi-box",                  visible: iam.isSignedIn},
     {label: t("option.customers"),      to: "/traceability/customers",            icon: "pi pi-building",             visible: iam.isSupplier}
   ]},
   {label: t("nav.group.equipment"), options: [
     {label: t("option.hvof-systems"),   to: "/equipment/hvof-systems",            icon: "pi pi-cog",                  visible: iam.isSupplier}
   ]},
   {label: t("nav.group.reports"), options: [
+    {label: t("option.pcr-compliance"),    to: "/reporting/pcr-compliance",        icon: "pi pi-chart-bar",            visible: iam.isSignedIn},
     {label: t("option.generated-reports"), to: "/reporting/generated",             icon: "pi pi-file-pdf",             visible: iam.isSupplier},
     {label: t("option.report-templates"),  to: "/reporting/templates",             icon: "pi pi-objects-column",       visible: iam.isSupplier}
   ]},

@@ -14,7 +14,8 @@
     "generated-reports": "Reportes",
     "report-templates": "Plantillas de reporte",
     "alerts": "Alertas",
-    "notification-preferences": "Notificaciones"
+    "notification-preferences": "Notificaciones",
+    "pcr-compliance": "Cumplimiento PCR"
   },
   "home": {
     "title": "Bienvenido a EdgeWatch",
@@ -60,7 +61,9 @@
     "status": "Estado",
     "actions": "Acciones",
     "new": "Nuevo componente",
-    "empty": "Aún no hay componentes registrados."
+    "empty": "Aún no hay componentes registrados.",
+    "detail": "Historial y retornos",
+    "asset-owner-hint": "Componentes de todos los proveedores que recuperan piezas para tu organización, con su estado y entrega."
   },
   "component": {
     "title": "Componentes",
@@ -104,7 +107,9 @@
     "received-at": "Recibido",
     "actions": "Acciones",
     "new": "Nueva recuperación",
-    "empty": "Aún no hay órdenes de recuperación registradas."
+    "empty": "Aún no hay órdenes de recuperación registradas.",
+    "issue-certificate": "Emitir certificado de calidad",
+    "certificate-issued": "Certificado de calidad registrado: {file}. Genéralo desde Reportes generados."
   },
   "recuperation": {
     "new-title": "Nueva orden de recuperación",
@@ -901,5 +906,59 @@
     "minimum-email-severity": "Severidad mínima para correo",
     "types": "Tipos de alerta",
     "saved": "Preferencias guardadas."
+  },
+  "component-detail": {
+    "tab-history": "Recuperaciones",
+    "tab-returns": "Retornos de campo",
+    "tab-certificates": "Certificados de calidad",
+    "no-recuperations": "No hay recuperaciones registradas para este componente.",
+    "no-certificates": "Aún no se emite un certificado de calidad.",
+    "completed-at": "Completada",
+    "hourmeter-at-entry": "Horómetro de ingreso",
+    "sessions": "Sesiones de rociado",
+    "issued-at": "Emitido",
+    "last-delivery": "Última entrega: WO {wo} · horómetro {hourmeter} h"
+  },
+  "field-returns": {
+    "register": "Registrar retorno de campo",
+    "hint": "La vida útil es el horómetro de retorno menos el horómetro de ingreso de la recuperación que entregó el componente ({delivery} h); PCR objetivo: {target} h.",
+    "hourmeter-at-return": "Horómetro de retorno (h)",
+    "hourmeter-at-delivery": "Horómetro de entrega",
+    "returned-at": "Fecha de retorno",
+    "reason": "Motivo",
+    "service-life": "Vida útil",
+    "outcome": "Resultado PCR",
+    "origin-sessions": "Sesiones de origen",
+    "empty": "No hay retornos de campo registrados.",
+    "outcome-option": {
+      "ACHIEVED": "PCR alcanzado",
+      "PREMATURE_FAILURE": "Falla prematura",
+      "NOT_EVALUABLE": "No evaluable"
+    },
+    "registered": {
+      "ACHIEVED": "Retorno registrado: {hours} h de vida útil, PCR objetivo de {target} h alcanzado.",
+      "PREMATURE_FAILURE": "Retorno registrado: {hours} h de vida útil, por debajo del PCR objetivo de {target} h. Los ingenieros de calidad del proveedor fueron alertados con las sesiones de origen.",
+      "NOT_EVALUABLE": "Retorno registrado: {hours} h de vida útil (sin PCR objetivo definido)."
+    }
+  },
+  "pcr-compliance": {
+    "title": "Cumplimiento PCR",
+    "subtitle": "Proporción de componentes retornados que alcanzaron su PCR objetivo, agrupada por proveedor, modelo de máquina o tipo de componente.",
+    "export": "Exportar CSV",
+    "from": "Desde",
+    "to": "Hasta",
+    "empty": "No hay retornos de campo en el periodo.",
+    "returned": "Retornados",
+    "achieved": "PCR alcanzado",
+    "premature": "Fallas prematuras",
+    "not-evaluable": "No evaluables",
+    "rate": "Cumplimiento",
+    "average-life": "Vida útil promedio",
+    "chart": "Resultados por grupo",
+    "group-option": {
+      "SUPPLIER": "Proveedor",
+      "MACHINE_MODEL": "Modelo de máquina",
+      "COMPONENT_TYPE": "Tipo de componente"
+    }
   }
 }

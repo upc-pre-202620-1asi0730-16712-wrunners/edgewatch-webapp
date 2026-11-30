@@ -18,6 +18,7 @@ export class ComponentAssembler {
     }
 
     static toResourceFromEntity(entity) {
-        return {...entity};
+        const {supplierOrganizationId, customerLegalName, customerRuc, ...resource} = entity;
+        return {...resource};
     }
 }

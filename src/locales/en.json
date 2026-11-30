@@ -14,7 +14,8 @@
     "generated-reports": "Reports",
     "report-templates": "Report Templates",
     "alerts": "Alerts",
-    "notification-preferences": "Notifications"
+    "notification-preferences": "Notifications",
+    "pcr-compliance": "PCR compliance"
   },
   "home": {
     "title": "Welcome to EdgeWatch",
@@ -60,7 +61,9 @@
     "status": "Status",
     "actions": "Actions",
     "new": "New Component",
-    "empty": "No components registered yet."
+    "empty": "No components registered yet.",
+    "detail": "History and returns",
+    "asset-owner-hint": "Components of every supplier that recovers parts for your organization, with their status and delivery."
   },
   "component": {
     "title": "Components",
@@ -104,7 +107,9 @@
     "received-at": "Received",
     "actions": "Actions",
     "new": "New Recuperation",
-    "empty": "No recuperation orders registered yet."
+    "empty": "No recuperation orders registered yet.",
+    "issue-certificate": "Issue quality certificate",
+    "certificate-issued": "Quality certificate registered: {file}. Render it from Generated reports."
   },
   "recuperation": {
     "new-title": "New Recuperation",
@@ -901,5 +906,59 @@
     "minimum-email-severity": "Minimum severity for e-mail",
     "types": "Alert types",
     "saved": "Preferences saved."
+  },
+  "component-detail": {
+    "tab-history": "Recuperations",
+    "tab-returns": "Field returns",
+    "tab-certificates": "Quality certificates",
+    "no-recuperations": "No recuperations registered for this component.",
+    "no-certificates": "No quality certificate issued yet.",
+    "completed-at": "Completed",
+    "hourmeter-at-entry": "Hourmeter at entry",
+    "sessions": "Spray sessions",
+    "issued-at": "Issued",
+    "last-delivery": "Last delivery: WO {wo} · hourmeter {hourmeter} h"
+  },
+  "field-returns": {
+    "register": "Register field return",
+    "hint": "The service life is the hourmeter at return minus the hourmeter at entry of the recuperation that delivered the component ({delivery} h); PCR target: {target} h.",
+    "hourmeter-at-return": "Hourmeter at return (h)",
+    "hourmeter-at-delivery": "Hourmeter at delivery",
+    "returned-at": "Return date",
+    "reason": "Reason",
+    "service-life": "Service life",
+    "outcome": "PCR outcome",
+    "origin-sessions": "Origin sessions",
+    "empty": "No returns from the field registered.",
+    "outcome-option": {
+      "ACHIEVED": "PCR achieved",
+      "PREMATURE_FAILURE": "Premature failure",
+      "NOT_EVALUABLE": "Not evaluable"
+    },
+    "registered": {
+      "ACHIEVED": "Return registered: {hours} h of service life, PCR target of {target} h achieved.",
+      "PREMATURE_FAILURE": "Return registered: {hours} h of service life, below the PCR target of {target} h. The supplier's quality engineers were alerted with the origin sessions.",
+      "NOT_EVALUABLE": "Return registered: {hours} h of service life (no PCR target defined)."
+    }
+  },
+  "pcr-compliance": {
+    "title": "PCR compliance",
+    "subtitle": "Share of returned components that reached their PCR target, grouped by supplier, machine model or component type.",
+    "export": "Export CSV",
+    "from": "From",
+    "to": "To",
+    "empty": "No field returns in the period.",
+    "returned": "Returned",
+    "achieved": "PCR achieved",
+    "premature": "Premature failures",
+    "not-evaluable": "Not evaluable",
+    "rate": "Compliance",
+    "average-life": "Average service life",
+    "chart": "Outcomes per group",
+    "group-option": {
+      "SUPPLIER": "Supplier",
+      "MACHINE_MODEL": "Machine model",
+      "COMPONENT_TYPE": "Component type"
+    }
   }
 }

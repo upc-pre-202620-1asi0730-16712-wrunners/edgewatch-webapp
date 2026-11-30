@@ -3,6 +3,7 @@ import {computed, ref} from "vue";
 import {ReportingApi} from "@/reporting/infrastructure/reporting-api.js";
 import {ReportTemplateAssembler} from "@/reporting/infrastructure/report-template.assembler.js";
 import {GeneratedReportAssembler} from "@/reporting/infrastructure/generated-report.assembler.js";
+import {PcrComplianceAssembler} from "@/reporting/infrastructure/pcr-compliance.assembler.js";
 import {errorMessageOf} from "@/shared/infrastructure/base-api.js";
 
 const reportingApi = new ReportingApi();
@@ -16,6 +17,8 @@ const useReportingStore = defineStore("reporting", () => {
     const generatedReports = ref([]);
     const generatedReportsLoaded = ref(false);
     const error = ref(null);
+    const pcrCompliance = ref([]);
+    const pcrComplianceLoaded = ref(false);
 
     const activeTemplates = computed(() => templates.value.filter(t => t.isActive));
 
@@ -92,8 +95,28 @@ const useReportingStore = defineStore("reporting", () => {
         }).catch(fail);
     }
 
+    function fetchPcrCompliance(params = {}) {
+        error.value = null;
+        return reportingApi.getPcrCompliance(params).then(response => {
+            pcrCompliance.value = PcrComplianceAssembler.toEntitiesFromResponse(response);
+            pcrComplianceLoaded.value = true;
+            return pcrCompliance.value;
+        }).catch(fail);
+    }
+
+    /** US35: the platform validates the recuperation and its sessions and registers the certificate; null (and error) when refused. */
+    function issueQualityCertificate(recuperationId, reportTemplateId = null) {
+        error.value = null;
+        return reportingApi.issueQualityCertificate(recuperationId, reportTemplateId).then(response => {
+            const created = GeneratedReportAssembler.toEntityFromResource(response.data);
+            generatedReports.value.unshift(created);
+            return created;
+        }).catch(fail);
+    }
+
     return {
-        templates, templatesLoaded, activeTemplates, generatedReports, generatedReportsLoaded, error,
+        templates, templatesLoaded, activeTemplates, generatedReports, generatedReportsLoaded, error, pcrCompliance, pcrComplianceLoaded,
+        fetchPcrCompliance, issueQualityCertificate,
         fetchTemplates, getTemplateById, templatesOfKind, defaultTemplateOf, addTemplate, updateTemplate, archiveTemplate, reactivateTemplate,
         fetchGeneratedReports, registerGeneratedReport
     };
