@@ -2,10 +2,12 @@ import {defineStore} from "pinia";
 import {computed, ref} from "vue";
 import {EquipmentApi} from "@/equipment/infrastructure/equipment-api.js";
 import {HvofSystemAssembler} from "@/equipment/infrastructure/hvof-system.assembler.js";
+import {ControllerTagAssembler} from "@/equipment/infrastructure/controller-tag.assembler.js";
 import {ControllerAssembler} from "@/equipment/infrastructure/controller.assembler.js";
 import {HvofSubsystemAssembler} from "@/equipment/infrastructure/hvof-subsystem.assembler.js";
 import {HvofPartAssembler} from "@/equipment/infrastructure/hvof-part.assembler.js";
 import {RecipeAssembler} from "@/equipment/infrastructure/recipe.assembler.js";
+import {errorMessageOf} from "@/shared/infrastructure/base-api.js";
 import useIamStore from "@/iam/application/iam.store.js";
 
 const equipmentApi = new EquipmentApi();
@@ -24,13 +26,15 @@ const useEquipmentStore = defineStore("equipment", () => {
     const recipes = ref([]);
     const recipesLoaded = ref(false);
     const errors = ref([]);
+    const controllerTags = ref([]);
+    const lastError = ref(null);
 
     const activeHvofSystems = computed(() => hvofSystems.value.filter(s => s.isActive));
     /** Parts of every subsystem, flattened (kept for views that list parts). */
     const parts = computed(() => subsystems.value.flatMap(s => s.parts));
     const partsLoaded = computed(() => subsystemsLoaded.value);
 
-    const fail = (error) => { console.error(error); errors.value.push(error); };
+    const fail = (error) => { console.error(error); errors.value.push(error); lastError.value = errorMessageOf(error); };
 
     function fetchHvofSystems() {
         const organizationId = useIamStore().organizationId;
@@ -187,6 +191,40 @@ const useEquipmentStore = defineStore("equipment", () => {
         return upsert(recipes, equipmentApi.changeRecipeStatus(id, "RETIRED"), RecipeAssembler);
     }
 
+    /** PATCH /hvof-systems/{id}/status; null (and lastError) when the platform refuses it (active session, same status). */
+    function changeHvofSystemStatus(hvofSystemId, status) {
+        lastError.value = null;
+        return upsert(hvofSystems, equipmentApi.changeHvofSystemStatus(hvofSystemId, status), HvofSystemAssembler);
+    }
+
+    function tagsOf(controllerId) {
+        return controllerTags.value.filter(tag => tag.controllerId === controllerId);
+    }
+
+    function replaceTags(controllerId, tags) {
+        controllerTags.value = [...controllerTags.value.filter(tag => tag.controllerId !== controllerId), ...tags];
+        return tags;
+    }
+
+    function fetchControllerTags(hvofSystemId, controllerId) {
+        return equipmentApi.getControllerTags(hvofSystemId, controllerId)
+            .then(response => replaceTags(controllerId, ControllerTagAssembler.toEntitiesFromResponse(response)))
+            .catch(error => { fail(error); return []; });
+    }
+
+    /** Imports the rows parsed from the tag file; the platform answers the whole tag list with the proposed mappings. */
+    function importControllerTags(hvofSystemId, controllerId, rows) {
+        lastError.value = null;
+        return equipmentApi.importControllerTags(hvofSystemId, controllerId, rows)
+            .then(response => replaceTags(controllerId, ControllerTagAssembler.toEntitiesFromResponse(response)))
+            .catch(error => { fail(error); return null; });
+    }
+
+    function confirmTagMapping(hvofSystemId, controllerId, tag) {
+        lastError.value = null;
+        return upsert(controllerTags, equipmentApi.confirmControllerTagMapping(hvofSystemId, controllerId, tag.id, ControllerTagAssembler.toMappingResourceFromEntity(tag)), ControllerTagAssembler);
+    }
+
     /** Loads the systems first and then the collections that hang from them. */
     function fetchAll() {
         const systems = hvofSystemsLoaded.value ? Promise.resolve(hvofSystems.value) : fetchHvofSystems();
@@ -203,7 +241,8 @@ const useEquipmentStore = defineStore("equipment", () => {
         addHvofSystem, updateHvofSystem, addController, updateController, upsert,
         subsystems, subsystemsLoaded, parts, partsLoaded, fetchSubsystems, fetchParts, subsystemsOf, getSubsystemById,
         partsOf, parametersOf, addSubsystem, updateSubsystem, addPart, deletePart,
-        recipes, recipesLoaded, fetchRecipes, recipesOf, activeRecipesOf, getRecipeById, recipeByNumber, addRecipe, updateRecipe, publishRecipe, retireRecipe
+        recipes, recipesLoaded, fetchRecipes, recipesOf, activeRecipesOf, getRecipeById, recipeByNumber, addRecipe, updateRecipe, publishRecipe, retireRecipe,
+        lastError, changeHvofSystemStatus, controllerTags, tagsOf, fetchControllerTags, importControllerTags, confirmTagMapping
     };
 });
 
