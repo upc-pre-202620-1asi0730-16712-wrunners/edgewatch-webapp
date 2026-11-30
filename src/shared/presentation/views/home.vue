@@ -12,7 +12,7 @@ import SessionsPerDayChart from "@/shared/presentation/components/dashboard/sess
 import FaultCasesByParameterChart from "@/shared/presentation/components/dashboard/fault-cases-by-parameter-chart.vue";
 
 /**
- * Home: operations dashboard for recuperation suppliers, welcome message for everyone else.
+ * Home: operations dashboard for recuperation suppliers, component panel for asset owners, welcome message for visitors.
  */
 const {t} = useI18n();
 const router = useRouter();
@@ -34,7 +34,21 @@ const plantIsEmpty = computed(() => equipment.hvofSystemsLoaded && equipment.hvo
 const latestOpenCases = computed(() => [...faults.openCases].sort((a, b) => b.epochMillis - a.epochMillis).slice(0, 5));
 const formatDate = (d) => new Date(d).toLocaleString("es-PE", {dateStyle: "short", timeStyle: "short"});
 
+/** Asset owner panel (US39): components of every linked customer grouped by customer/supplier. */
+const componentsByStatus = (status) => traceability.components.filter(c => c.status === status).length;
+const suppliers = computed(() => {
+    const groups = new Map();
+    traceability.components.forEach(c => {
+        const key = `${c.supplierOrganizationId}/${c.customerId}`;
+        const g = groups.get(key) ?? {customer: c.customerLegalName ?? `#${c.customerId}`, total: 0, inService: 0, returned: 0};
+        g.total++; if (c.status === "IN_SERVICE") g.inService++; if (c.status === "RETURNED") g.returned++;
+        groups.set(key, g);
+    });
+    return [...groups.values()];
+});
+
 onMounted(() => {
+    if (iam.isAssetOwner) { traceability.fetchComponents(); return; }
     if (!iam.isSupplier) return;
     monitoring.fetchSessions();
     faults.fetchFaultCases();
@@ -104,6 +118,35 @@ onMounted(() => {
             <pv-column :header="t('fault-cases.parameter')"><template #body="{ data }">{{ t('session-detail.parameter.' + data.parameter, data.parameter) }}</template></pv-column>
             <pv-column :header="t('fault-cases.band')"><template #body="{ data }"><pv-tag :value="t('session-detail.band.' + data.band)" :severity="data.band === 'shutdown' ? 'danger' : 'warn'"/></template></pv-column>
             <pv-column field="recommendedAction" :header="t('fault-cases.recommended-action')"/>
+          </pv-data-table>
+        </template>
+      </pv-card>
+    </template>
+
+    <template v-else-if="iam.isAssetOwner">
+      <div class="flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h1 class="m-0 text-3xl font-bold text-color">{{ t('dashboard.asset-owner-title') }}</h1>
+          <p class="m-0 text-color-secondary">{{ t('dashboard.asset-owner-subtitle') }}</p>
+        </div>
+        <pv-button :label="t('option.pcr-compliance')" icon="pi pi-chart-bar" @click="router.push({name: 'reporting-pcr-compliance'})"/>
+      </div>
+      <div class="grid">
+        <div class="col-6 lg:col-3"><kpi-card :label="t('dashboard.kpi-components')" :value="traceability.components.length" icon="pi pi-box"/></div>
+        <div class="col-6 lg:col-3"><kpi-card :label="t('dashboard.kpi-in-service')" :value="componentsByStatus('IN_SERVICE')" icon="pi pi-check-circle"/></div>
+        <div class="col-6 lg:col-3"><kpi-card :label="t('dashboard.kpi-in-recuperation')" :value="componentsByStatus('IN_RECUPERATION') + componentsByStatus('RECEIVED')" icon="pi pi-wrench"/></div>
+        <div class="col-6 lg:col-3"><kpi-card :label="t('dashboard.kpi-returned')" :value="componentsByStatus('RETURNED')" icon="pi pi-undo"/></div>
+      </div>
+      <pv-card class="mt-2">
+        <template #title>{{ t('dashboard.suppliers') }}</template>
+        <template #content>
+          <p v-if="!suppliers.length" class="m-0 text-color-secondary">{{ t('dashboard.no-suppliers') }}</p>
+          <pv-data-table v-else :value="suppliers" size="small">
+            <pv-column field="customer" :header="t('components.customer')"/>
+            <pv-column field="total" :header="t('dashboard.kpi-components')"/>
+            <pv-column field="inService" :header="t('dashboard.kpi-in-service')"/>
+            <pv-column field="returned" :header="t('dashboard.kpi-returned')"/>
+            <pv-column style="width: 4rem"><template #body><pv-button icon="pi pi-box" text rounded @click="router.push({name: 'traceability-components'})"/></template></pv-column>
           </pv-data-table>
         </template>
       </pv-card>

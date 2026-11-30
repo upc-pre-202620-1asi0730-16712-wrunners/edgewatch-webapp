@@ -660,7 +660,15 @@
     "no-fault-cases": "No fault cases yet.",
     "empty-title": "Your plant is empty",
     "empty-description": "Load the demo plant and start your first spray session in one click.",
-    "empty-action": "Quick start"
+    "empty-action": "Quick start",
+    "asset-owner-title": "Your recovered components",
+    "asset-owner-subtitle": "Every component recovered for your organization by any supplier, with its status.",
+    "kpi-components": "Components",
+    "kpi-in-service": "In service",
+    "kpi-in-recuperation": "In recuperation",
+    "kpi-returned": "Returned",
+    "suppliers": "By customer site",
+    "no-suppliers": "No supplier has linked your organization yet."
   },
   "nav": {
     "group": {

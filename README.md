@@ -5,13 +5,14 @@ Frontend Web Application of **EdgeWatch**, the platform by **WebRunners** for th
 ## Features
 
 - **IAM:** organization sign-up, sign-in, session, role assignment and role-based access.
-- **Billing:** plan selection and subscription status.
-- **Traceability:** customers, components (with PCR target) and recuperation orders (WO/OF).
-- **Equipment:** HVOF systems, controllers, subsystems, parts and recipes with nominal ranges.
+- **Billing:** plan selection, subscription status and history, served by the platform.
+- **Traceability:** customers, components (with PCR target) and recuperation orders (WO/OF); component detail with recuperations, spray sessions, field returns (service life and PCR outcome) and quality certificates; consolidated component view for asset owners.
+- **Equipment:** HVOF systems (with status change), controllers with their tag file (import, proposed mapping and confirmation), subsystems, parts and recipes with nominal ranges; session history per system.
 - **Process Monitoring:** start spray sessions, live readings classified by band, parameter trend charts, complete/abort, session history and session analysis (statistics, deviations, CSV export).
-- **Fault Diagnosis:** fault cases opened by the platform from out-of-band readings (acknowledge/resolve) and cause-effect rules per organization.
-- **Reporting:** customizable report templates (branding, page setup, sections of widgets with live preview) and PDF generation of session reports and quality certificates with jsPDF; every generated report is registered in the platform.
-- **Dashboard:** operations panel with KPIs, sessions per day and fault cases by parameter; quick start wizard that provisions a demo plant and starts the first session.
+- **Fault Diagnosis:** fault cases opened by the platform from out-of-band readings (acknowledge/resolve, filters by system, parameter and recurrence), fault frequency report and cause-effect rules per organization.
+- **Notifications:** alert bell with pending alerts, alert list with attention, and notification preferences per user (channels, minimum e-mail severity, alert types).
+- **Reporting:** customizable report templates (branding, page setup, sections of widgets with live preview), PDF generation of session reports and quality certificates with jsPDF, quality certificate issuance per recuperation and the PCR compliance report (by supplier, machine model or component type, CSV export); every generated report is registered in the platform.
+- **Dashboard:** operations panel with KPIs, sessions per day and fault cases by parameter for suppliers, component panel for asset owners; quick start wizard that provisions a demo plant and starts the first session.
 - **Shared:** navy sidebar shell with grouped navigation and the EdgeWatch PrimeVue preset, language switcher (English by default, Spanish), footer with Terms & Conditions.
 
 ## Requirements
