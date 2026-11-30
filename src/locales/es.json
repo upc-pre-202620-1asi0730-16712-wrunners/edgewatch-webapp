@@ -660,7 +660,15 @@
     "no-fault-cases": "Aún no hay casos de falla.",
     "empty-title": "Tu planta está vacía",
     "empty-description": "Carga la planta de demostración e inicia tu primera sesión de rociado con un clic.",
-    "empty-action": "Puesta en marcha"
+    "empty-action": "Puesta en marcha",
+    "asset-owner-title": "Tus componentes recuperados",
+    "asset-owner-subtitle": "Todos los componentes recuperados para tu organización por cualquier proveedor, con su estado.",
+    "kpi-components": "Componentes",
+    "kpi-in-service": "En servicio",
+    "kpi-in-recuperation": "En recuperación",
+    "kpi-returned": "Retornados",
+    "suppliers": "Por sede",
+    "no-suppliers": "Ningún proveedor ha vinculado aún tu organización."
   },
   "nav": {
     "group": {
