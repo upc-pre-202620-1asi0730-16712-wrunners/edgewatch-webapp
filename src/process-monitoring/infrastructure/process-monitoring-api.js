@@ -2,6 +2,7 @@ import {BaseApi} from "@/shared/infrastructure/base-api.js";
 import {BaseEndpoint} from "@/shared/infrastructure/base-endpoint.js";
 
 const sessionsEndpointPath = import.meta.env.VITE_SPRAY_SESSIONS_ENDPOINT_PATH;
+const recuperationsEndpointPath = import.meta.env.VITE_RECUPERATIONS_ENDPOINT_PATH;
 
 /**
  * API gateway of the Process Monitoring bounded context (EdgeWatch Platform).
@@ -10,10 +11,12 @@ const sessionsEndpointPath = import.meta.env.VITE_SPRAY_SESSIONS_ENDPOINT_PATH;
  */
 export class ProcessMonitoringApi extends BaseApi {
     #sessionsEndpoint;
+    #recuperationsEndpoint;
 
     constructor() {
         super();
         this.#sessionsEndpoint = new BaseEndpoint(this, sessionsEndpointPath);
+        this.#recuperationsEndpoint = new BaseEndpoint(this, recuperationsEndpointPath);
     }
 
     /** Sessions of the signed-in organization (resolved from the token). */
@@ -21,8 +24,9 @@ export class ProcessMonitoringApi extends BaseApi {
         return this.#sessionsEndpoint.getAll();
     }
 
+    /** GET /recuperations/{id}/spray-sessions */
     getSessionsByRecuperationId(recuperationId) {
-        return this.#sessionsEndpoint.getAllBy({recuperationId});
+        return this.#recuperationsEndpoint.getNested(recuperationId, "spray-sessions");
     }
 
     getSessionById(id) {
