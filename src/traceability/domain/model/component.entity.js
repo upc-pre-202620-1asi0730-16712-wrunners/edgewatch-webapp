@@ -23,7 +23,8 @@ export class Component {
     /** @param {ComponentProps} props */
     constructor({
                     id = null, serialNumber = "", partNumber = "", componentType = "HYDRAULIC_ROD",
-                    machineManufacturer = "", machineModel = "", customerId = null, pcrTargetHours = 0, status = "RECEIVED"
+                    machineManufacturer = "", machineModel = "", customerId = null, pcrTargetHours = 0, status = "RECEIVED",
+                    supplierOrganizationId = null, customerLegalName = null, customerRuc = null
                 }) {
         this.id = id;
         this.serialNumber = serialNumber;
@@ -34,6 +35,9 @@ export class Component {
         this.customerId = customerId;
         this.pcrTargetHours = pcrTargetHours;
         this.status = status;
+        this.supplierOrganizationId = supplierOrganizationId;
+        this.customerLegalName = customerLegalName;
+        this.customerRuc = customerRuc;
     }
 
     get machine() {

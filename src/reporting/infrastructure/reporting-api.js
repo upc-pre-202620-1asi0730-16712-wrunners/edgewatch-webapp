@@ -3,6 +3,8 @@ import {BaseEndpoint} from "@/shared/infrastructure/base-endpoint.js";
 
 const reportTemplatesEndpointPath = import.meta.env.VITE_REPORT_TEMPLATES_ENDPOINT_PATH;
 const generatedReportsEndpointPath = import.meta.env.VITE_GENERATED_REPORTS_ENDPOINT_PATH;
+const reportsEndpointPath = import.meta.env.VITE_REPORTS_ENDPOINT_PATH;
+const recuperationsEndpointPath = import.meta.env.VITE_RECUPERATIONS_ENDPOINT_PATH;
 
 /**
  * API gateway of the Reporting bounded context (EdgeWatch Platform).
@@ -47,5 +49,15 @@ export class ReportingApi extends BaseApi {
 
     registerGeneratedReport(resource) {
         return this.#generatedReportsEndpoint.create(resource);
+    }
+
+    /** GET /reports/pcr-compliance?groupBy=&from=&to= (US42) */
+    getPcrCompliance(params = {}) {
+        return this.http.get(`${reportsEndpointPath}/pcr-compliance`, {params});
+    }
+
+    /** POST /recuperations/{id}/quality-certificate (US35); the platform registers a QUALITY_CERTIFICATE report. */
+    issueQualityCertificate(recuperationId, reportTemplateId = null) {
+        return this.http.post(`${recuperationsEndpointPath}/${recuperationId}/quality-certificate`, reportTemplateId ? {reportTemplateId} : {});
     }
 }
