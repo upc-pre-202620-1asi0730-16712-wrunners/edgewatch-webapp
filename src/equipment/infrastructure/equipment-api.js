@@ -70,6 +70,25 @@ export class EquipmentApi extends BaseApi {
         return this.#hvofSystemsEndpoint.updateNested(hvofSystemId, `controllers/${controllerId}`, resource);
     }
 
+    /** PATCH /hvof-systems/{id}/status with {status: ACTIVE|MAINTENANCE|OUT_OF_SERVICE} */
+    changeHvofSystemStatus(hvofSystemId, status) {
+        return this.#hvofSystemsEndpoint.patchNested(hvofSystemId, "status", {status});
+    }
+
+    /** POST /hvof-systems/{id}/controllers/{controllerId}/tag-imports with {tags: [{tagName, dataType, description}]} */
+    importControllerTags(hvofSystemId, controllerId, tags) {
+        return this.#hvofSystemsEndpoint.createNested(hvofSystemId, `controllers/${controllerId}/tag-imports`, {tags});
+    }
+
+    getControllerTags(hvofSystemId, controllerId) {
+        return this.#hvofSystemsEndpoint.getNested(hvofSystemId, `controllers/${controllerId}/tags`);
+    }
+
+    /** PUT /hvof-systems/{id}/controllers/{controllerId}/tag-mappings/{tagId} with {role, subsystemId, parameter} */
+    confirmControllerTagMapping(hvofSystemId, controllerId, tagId, resource) {
+        return this.#hvofSystemsEndpoint.updateNested(hvofSystemId, `controllers/${controllerId}/tag-mappings/${tagId}`, resource);
+    }
+
     /** GET /hvof-systems/{id}/recipes */
     getRecipesBySystemId(hvofSystemId) {
         return this.#hvofSystemsEndpoint.getNested(hvofSystemId, "recipes");

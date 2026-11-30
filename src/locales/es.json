@@ -171,7 +171,8 @@
     },
     "error": {
       "required": "Este campo es obligatorio"
-    }
+    },
+    "change-status": "Cambiar estado"
   },
   "controllers": {
     "number": "#",
@@ -182,7 +183,8 @@
     "protocols": "Protocolos",
     "actions": "Acciones",
     "new": "Nuevo controlador",
-    "empty": "Aún no hay controladores registrados."
+    "empty": "Aún no hay controladores registrados.",
+    "tags": "Archivo de tags"
   },
   "controller": {
     "new-title": "Nuevo controlador",
@@ -812,6 +814,36 @@
         "cases": "Casos de falla",
         "open_cases": "Casos de falla abiertos"
       }
+    }
+  },
+  "controller-tags": {
+    "title": "Tags del controlador",
+    "hint": "Importa el archivo de tags exportado del PLC (CSV con columnas tagName, dataType, description o un arreglo JSON). La plataforma propone un rol, un subsistema y un parámetro para cada tag según su nombre; confirma o corrige cada mapeo para que las fallas se atribuyan a la parte correcta.",
+    "import": "Importar archivo de tags",
+    "empty": "Aún no se importan tags.",
+    "empty-file": "El archivo no tiene tags.",
+    "imported": "Archivo procesado: {count} tags en el controlador.",
+    "confirmed": "Mapeo de {tag} confirmado.",
+    "tag-name": "Tag",
+    "data-type": "Tipo",
+    "proposal": "Propuesta de la plataforma",
+    "role": "Rol",
+    "subsystem": "Subsistema",
+    "parameter": "Parámetro",
+    "status": "Mapeo",
+    "confirm": "Confirmar mapeo",
+    "pick-subsystem": "Elige un subsistema",
+    "pick-parameter": "Elige o escribe un parámetro",
+    "role-option": {
+      "ANALOG_READING": "Lectura analógica",
+      "FAULT_INDICATOR": "Indicador de falla",
+      "RECIPE_NUMBER": "Número de receta",
+      "SPRAY_ACTIVE": "Rociado activo",
+      "IGNORED": "Ignorado"
+    },
+    "status-option": {
+      "PROPOSED": "Propuesto",
+      "CONFIRMED": "Confirmado"
     }
   }
 }

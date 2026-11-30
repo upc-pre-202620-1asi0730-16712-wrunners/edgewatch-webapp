@@ -171,7 +171,8 @@
     },
     "error": {
       "required": "This field is required"
-    }
+    },
+    "change-status": "Change status"
   },
   "controllers": {
     "number": "#",
@@ -182,7 +183,8 @@
     "protocols": "Protocols",
     "actions": "Actions",
     "new": "New Controller",
-    "empty": "No controllers registered yet."
+    "empty": "No controllers registered yet.",
+    "tags": "Tag file"
   },
   "controller": {
     "new-title": "New Controller",
@@ -812,6 +814,36 @@
         "cases": "Fault cases",
         "open_cases": "Open fault cases"
       }
+    }
+  },
+  "controller-tags": {
+    "title": "Controller tags",
+    "hint": "Import the tag file exported from the PLC (CSV with tagName, dataType, description columns or a JSON array). The platform proposes a role, a subsystem and a parameter for each tag from its name; confirm or correct each mapping so faults are attributed to the right part.",
+    "import": "Import tag file",
+    "empty": "No tags imported yet.",
+    "empty-file": "The file has no tags.",
+    "imported": "Tag file processed: {count} tags in the controller.",
+    "confirmed": "Mapping of {tag} confirmed.",
+    "tag-name": "Tag",
+    "data-type": "Type",
+    "proposal": "Platform proposal",
+    "role": "Role",
+    "subsystem": "Subsystem",
+    "parameter": "Parameter",
+    "status": "Mapping",
+    "confirm": "Confirm mapping",
+    "pick-subsystem": "Pick a subsystem",
+    "pick-parameter": "Pick or type a parameter",
+    "role-option": {
+      "ANALOG_READING": "Analog reading",
+      "FAULT_INDICATOR": "Fault indicator",
+      "RECIPE_NUMBER": "Recipe number",
+      "SPRAY_ACTIVE": "Spray active",
+      "IGNORED": "Ignored"
+    },
+    "status-option": {
+      "PROPOSED": "Proposed",
+      "CONFIRMED": "Confirmed"
     }
   }
 }

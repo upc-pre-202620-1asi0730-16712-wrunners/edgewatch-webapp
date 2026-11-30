@@ -1,11 +1,12 @@
 <script setup lang="js">
-import {computed, onMounted} from "vue";
+import {computed, onMounted, ref} from "vue";
 import {useRoute, useRouter} from "vue-router";
 import {useI18n} from "vue-i18n";
 import {useConfirm} from "primevue/useconfirm";
 import useEquipmentStore from "@/equipment/application/equipment.store.js";
 import useIamStore from "@/iam/application/iam.store.js";
 import {ROLE} from "@/iam/domain/model/role.entity.js";
+import {HVOF_SYSTEM_STATUSES} from "@/equipment/domain/model/hvof-system.entity.js";
 
 const {t} = useI18n();
 const route = useRoute();
@@ -37,6 +38,18 @@ const editRecipe = (recipeId) => router.push({name: "equipment-recipe-edit", par
 const publishRecipe = (recipeId) => store.publishRecipe(recipeId);
 const recipeSeverity = (status) => ({DRAFT: "warn", ACTIVE: "success", RETIRED: "secondary"}[status]);
 
+const canChangeStatus = computed(() => iam.hasRole(ROLE.ORG_ADMIN, ROLE.MAINTENANCE_SUPERVISOR));
+const statusOptions = HVOF_SYSTEM_STATUSES.map(value => ({value, label: t("hvof-system.status-option." + value)}));
+const statusSeverity = (status) => ({ACTIVE: "success", MAINTENANCE: "warn", OUT_OF_SERVICE: "danger"}[status]);
+const statusMessage = ref(null);
+const changeStatus = (status) => {
+    if (!status || status === system.value?.status) return;
+    store.changeHvofSystemStatus(systemId.value, status).then(updated => {
+        statusMessage.value = updated ? null : (store.lastError ?? t("errors.occurred"));
+    });
+};
+const controllerTags = (controllerId) => router.push({name: "equipment-controller-tags", params: {id: systemId.value, controllerId}});
+
 onMounted(() => store.fetchAll());
 </script>
 
@@ -48,9 +61,12 @@ onMounted(() => store.fetchAll());
       <h1 class="mt-2 mb-1 text-3xl font-bold text-color">{{ system.displayName }}</h1>
       <div class="flex flex-wrap gap-2 mb-3">
         <pv-chip :label="t('hvof-system.fuel-option.' + system.fuelType)" icon="pi pi-bolt"/>
-        <pv-chip :label="t('hvof-system.status-option.' + system.status)" icon="pi pi-circle-fill"/>
+        <pv-tag :value="t('hvof-system.status-option.' + system.status)" :severity="statusSeverity(system.status)" class="align-self-center"/>
         <pv-chip :label="'S/N ' + system.serialNumber"/>
+        <pv-select v-if="canChangeStatus" :model-value="system.status" :options="statusOptions" option-label="label" option-value="value" class="w-14rem"
+                   :placeholder="t('hvof-system.change-status')" @update:model-value="changeStatus"/>
       </div>
+      <pv-message v-if="statusMessage" severity="error" class="mb-3" closable @close="statusMessage = null">{{ statusMessage }}</pv-message>
 
       <pv-tabs value="controllers">
         <pv-tab-list>
@@ -77,8 +93,9 @@ onMounted(() => store.fetchAll());
                     </div>
                   </template>
                 </pv-column>
-                <pv-column :header="t('controllers.actions')" style="width: 5rem">
+                <pv-column :header="t('controllers.actions')" style="width: 7rem">
                   <template #body="{ data }">
+                    <pv-button icon="pi pi-tags" text rounded v-tooltip.top="t('controllers.tags')" @click="controllerTags(data.id)"/>
                     <pv-button icon="pi pi-pencil" text rounded @click="editController(data.id)"/>
                   </template>
                 </pv-column>
