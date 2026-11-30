@@ -18,9 +18,14 @@ export class FaultDiagnosisApi extends BaseApi {
         this.#faultRulesEndpoint = new BaseEndpoint(this, faultRulesEndpointPath);
     }
 
-    /** @param {{spraySessionId?: number, status?: string}} filters */
+    /** @param {{spraySessionId?: number, status?: string, hvofSystemId?: number, parameter?: string, recurring?: boolean}} filters */
     getFaultCases(filters = {}) {
         return this.#faultCasesEndpoint.getAllBy(filters);
+    }
+
+    /** GET /fault-cases/frequency?from=&to=&hvofSystemId= (epoch milliseconds), US38 */
+    getFaultFrequency(params = {}) {
+        return this.http.get(`${faultCasesEndpointPath}/frequency`, {params});
     }
 
     getFaultCaseById(id) {

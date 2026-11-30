@@ -3,6 +3,7 @@ import {computed, ref} from "vue";
 import {FaultDiagnosisApi} from "@/fault-diagnosis/infrastructure/fault-diagnosis-api.js";
 import {FaultCaseAssembler} from "@/fault-diagnosis/infrastructure/fault-case.assembler.js";
 import {FaultRuleAssembler} from "@/fault-diagnosis/infrastructure/fault-rule.assembler.js";
+import {FaultFrequencyAssembler} from "@/fault-diagnosis/infrastructure/fault-frequency.assembler.js";
 import {errorMessageOf} from "@/shared/infrastructure/base-api.js";
 
 const faultDiagnosisApi = new FaultDiagnosisApi();
@@ -16,6 +17,8 @@ const useFaultDiagnosisStore = defineStore("fault-diagnosis", () => {
     const faultRules = ref([]);
     const faultRulesLoaded = ref(false);
     const error = ref(null);
+    const faultFrequency = ref([]);
+    const faultFrequencyLoaded = ref(false);
 
     const openCases = computed(() => faultCases.value.filter(c => c.isOpen));
     const openCasesCount = computed(() => openCases.value.length);
@@ -28,6 +31,15 @@ const useFaultDiagnosisStore = defineStore("fault-diagnosis", () => {
             faultCases.value = FaultCaseAssembler.toEntitiesFromResponse(response);
             faultCasesLoaded.value = true;
             return faultCases.value;
+        }).catch(fail);
+    }
+
+    function fetchFaultFrequency(params = {}) {
+        error.value = null;
+        return faultDiagnosisApi.getFaultFrequency(params).then(response => {
+            faultFrequency.value = FaultFrequencyAssembler.toEntitiesFromResponse(response);
+            faultFrequencyLoaded.value = true;
+            return faultFrequency.value;
         }).catch(fail);
     }
 
@@ -79,8 +91,8 @@ const useFaultDiagnosisStore = defineStore("fault-diagnosis", () => {
     }
 
     return {
-        faultCases, faultCasesLoaded, faultRules, faultRulesLoaded, error, openCases, openCasesCount,
-        fetchFaultCases, casesOfSession, acknowledgeCase, resolveCase, fetchFaultRules, addFaultRule, updateFaultRule
+        faultCases, faultCasesLoaded, faultRules, faultRulesLoaded, error, openCases, openCasesCount, faultFrequency, faultFrequencyLoaded,
+        fetchFaultCases, fetchFaultFrequency, casesOfSession, acknowledgeCase, resolveCase, fetchFaultRules, addFaultRule, updateFaultRule
     };
 });
 

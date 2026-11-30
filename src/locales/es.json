@@ -179,7 +179,8 @@
     "error": {
       "required": "Este campo es obligatorio"
     },
-    "change-status": "Cambiar estado"
+    "change-status": "Cambiar estado",
+    "tab-sessions": "Sesiones"
   },
   "controllers": {
     "number": "#",
@@ -623,7 +624,9 @@
       "open": "Abierto",
       "acknowledged": "Reconocido",
       "resolved": "Resuelto"
-    }
+    },
+    "only-recurring": "Solo patrones recurrentes",
+    "recurring": "Recurrente: {count} en {days} d"
   },
   "fault-rules": {
     "title": "Reglas de falla",
@@ -960,5 +963,21 @@
       "MACHINE_MODEL": "Modelo de máquina",
       "COMPONENT_TYPE": "Tipo de componente"
     }
+  },
+  "session-history": {
+    "ended-at": "Fin"
+  },
+  "fault-frequency": {
+    "title": "Frecuencia de fallas",
+    "subtitle": "Casos de falla por sistema HVOF, parámetro y banda en el periodo, de mayor a menor.",
+    "export": "Exportar CSV",
+    "empty": "No hay casos de falla en el periodo.",
+    "cases": "Casos",
+    "open": "Abiertos",
+    "recurring": "Recurrentes",
+    "first": "Primero",
+    "last": "Último",
+    "see-cases": "Ver casos",
+    "chart": "Top 10"
   }
 }

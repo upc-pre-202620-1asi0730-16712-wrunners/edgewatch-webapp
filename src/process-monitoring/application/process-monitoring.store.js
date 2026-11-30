@@ -43,6 +43,12 @@ const useProcessMonitoringStore = defineStore("process-monitoring", () => {
         }).catch(fail);
     }
 
+    /** History of one system filtered by the platform; does not replace the organization list. */
+    function fetchSessionsByHvofSystem(hvofSystemId, from = null, to = null) {
+        return processMonitoringApi.getSessionsByHvofSystemId(hvofSystemId, {...(from ? {from} : {}), ...(to ? {to} : {})})
+            .then(response => SpraySessionAssembler.toEntitiesFromResponse(response)).catch(error => { fail(error); return []; });
+    }
+
     function getSessionById(id) {
         const idNum = parseInt(id);
         return sessions.value.find(s => s.id === idNum);
@@ -120,7 +126,7 @@ const useProcessMonitoringStore = defineStore("process-monitoring", () => {
     }
 
     return {
-        sessions, sessionsLoaded, activeSessions, errors, fetchSessions, getSessionById, startSession, upsertSession,
+        sessions, sessionsLoaded, activeSessions, errors, fetchSessions, fetchSessionsByHvofSystem, getSessionById, startSession, upsertSession,
         readings, lastUpdate, latestByParameter, bandCounts, loadReadings, startPolling, stopPolling, clearReadings, addReading, addReadings,
         completeSession, abortSession, deviations, loadDeviations
     };
