@@ -2,6 +2,21 @@
 
 All notable changes to the EdgeWatch Web Application are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-11-30
+### Added
+- **Notifications:** alert bell polling `GET /alerts`, alert list with status/severity filters and `PATCH /alerts/{id}/attention`, notification preferences (`GET`/`PUT /notification-preferences`).
+- **Equipment:** HVOF system status change (`PATCH /hvof-systems/{id}/status`), controller tag file import with proposed mapping and confirmation (`POST .../tag-imports`, `GET .../tags`, `PUT .../tag-mappings/{tagId}`), sessions tab per system (`GET /hvof-systems/{id}/spray-sessions?from=&to=`).
+- **Traceability:** component detail with recuperations, spray sessions, field returns and quality certificates (`GET /components/{id}/history`, `GET /components/{id}/field-returns`, `GET /components/{id}/quality-certificates`), field return registration (`POST /components/{id}/field-returns`), consolidated component list and home panel for asset owners.
+- **Fault Diagnosis:** fault frequency report (`GET /fault-cases/frequency`), system/parameter/recurring filters and recurrence tag on fault cases.
+- **Reporting:** quality certificate issuance from the recuperation list (`POST /recuperations/{id}/quality-certificate`) and PCR compliance report with chart and CSV export (`GET /reports/pcr-compliance`).
+
+### Changed
+- Aligned with EdgeWatch Platform 1.1.0: spray sessions of a recuperation are read from `/recuperations/{id}/spray-sessions` (users, HVOF systems, recipes, customers and recuperations were already scoped to the signed-in organization).
+- Aligned with EdgeWatch Platform 2.0.0: Billing is served by the platform (`GET /plans`, `GET`/`POST /subscriptions` with `{planId}`); `GET /components` is scoped by the platform and carries customer and supplier data; the Traceability and Reporting route groups are open to asset owners (components, component detail and PCR compliance), the remaining routes stay supplier-only.
+
+### Removed
+- The fake API (json-server, `server/` folder, `npm run api` and `VITE_MOCK_API_URL`).
+
 ## [2.0.3] - 2026-11-13
 ### Added
 - Sign-up preselects the organization type requested by the landing page call-to-actions (`?organizationType=`).
