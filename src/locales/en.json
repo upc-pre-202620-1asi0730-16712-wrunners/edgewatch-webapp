@@ -12,7 +12,10 @@
     "fault-cases": "Fault Cases",
     "quick-start": "Quick Start",
     "generated-reports": "Reports",
-    "report-templates": "Report Templates"
+    "report-templates": "Report Templates",
+    "alerts": "Alerts",
+    "notification-preferences": "Notifications",
+    "pcr-compliance": "PCR compliance"
   },
   "home": {
     "title": "Welcome to EdgeWatch",
@@ -58,7 +61,9 @@
     "status": "Status",
     "actions": "Actions",
     "new": "New Component",
-    "empty": "No components registered yet."
+    "empty": "No components registered yet.",
+    "detail": "History and returns",
+    "asset-owner-hint": "Components of every supplier that recovers parts for your organization, with their status and delivery."
   },
   "component": {
     "title": "Components",
@@ -102,7 +107,9 @@
     "received-at": "Received",
     "actions": "Actions",
     "new": "New Recuperation",
-    "empty": "No recuperation orders registered yet."
+    "empty": "No recuperation orders registered yet.",
+    "issue-certificate": "Issue quality certificate",
+    "certificate-issued": "Quality certificate registered: {file}. Render it from Generated reports."
   },
   "recuperation": {
     "new-title": "New Recuperation",
@@ -171,7 +178,9 @@
     },
     "error": {
       "required": "This field is required"
-    }
+    },
+    "change-status": "Change status",
+    "tab-sessions": "Sessions"
   },
   "controllers": {
     "number": "#",
@@ -182,7 +191,8 @@
     "protocols": "Protocols",
     "actions": "Actions",
     "new": "New Controller",
-    "empty": "No controllers registered yet."
+    "empty": "No controllers registered yet.",
+    "tags": "Tag file"
   },
   "controller": {
     "new-title": "New Controller",
@@ -470,7 +480,14 @@
     "days-left": "{days} days left",
     "expiring-soon": "Expiring soon",
     "none": "Your organization has no active subscription yet.",
-    "choose": "Choose a plan"
+    "choose": "Choose a plan",
+    "status-option": {
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "CANCELLED": "Cancelled"
+    },
+    "history": "Subscription history",
+    "change-plan": "Change plan"
   },
   "common": {
     "view": "View",
@@ -607,7 +624,9 @@
       "open": "Open",
       "acknowledged": "Acknowledged",
       "resolved": "Resolved"
-    }
+    },
+    "only-recurring": "Only recurring patterns",
+    "recurring": "Recurring: {count} in {days} d"
   },
   "fault-rules": {
     "title": "Fault Rules",
@@ -641,7 +660,15 @@
     "no-fault-cases": "No fault cases yet.",
     "empty-title": "Your plant is empty",
     "empty-description": "Load the demo plant and start your first spray session in one click.",
-    "empty-action": "Quick start"
+    "empty-action": "Quick start",
+    "asset-owner-title": "Your recovered components",
+    "asset-owner-subtitle": "Every component recovered for your organization by any supplier, with its status.",
+    "kpi-components": "Components",
+    "kpi-in-service": "In service",
+    "kpi-in-recuperation": "In recuperation",
+    "kpi-returned": "Returned",
+    "suppliers": "By customer site",
+    "no-suppliers": "No supplier has linked your organization yet."
   },
   "nav": {
     "group": {
@@ -806,5 +833,159 @@
         "open_cases": "Open fault cases"
       }
     }
+  },
+  "controller-tags": {
+    "title": "Controller tags",
+    "hint": "Import the tag file exported from the PLC (CSV with tagName, dataType, description columns or a JSON array). The platform proposes a role, a subsystem and a parameter for each tag from its name; confirm or correct each mapping so faults are attributed to the right part.",
+    "import": "Import tag file",
+    "empty": "No tags imported yet.",
+    "empty-file": "The file has no tags.",
+    "imported": "Tag file processed: {count} tags in the controller.",
+    "confirmed": "Mapping of {tag} confirmed.",
+    "tag-name": "Tag",
+    "data-type": "Type",
+    "proposal": "Platform proposal",
+    "role": "Role",
+    "subsystem": "Subsystem",
+    "parameter": "Parameter",
+    "status": "Mapping",
+    "confirm": "Confirm mapping",
+    "pick-subsystem": "Pick a subsystem",
+    "pick-parameter": "Pick or type a parameter",
+    "role-option": {
+      "ANALOG_READING": "Analog reading",
+      "FAULT_INDICATOR": "Fault indicator",
+      "RECIPE_NUMBER": "Recipe number",
+      "SPRAY_ACTIVE": "Spray active",
+      "IGNORED": "Ignored"
+    },
+    "status-option": {
+      "PROPOSED": "Proposed",
+      "CONFIRMED": "Confirmed"
+    }
+  },
+  "alerts": {
+    "title": "Alerts",
+    "pending": "{count} pending alerts",
+    "none-pending": "No pending alerts.",
+    "see-all": "See all",
+    "preferences": "Preferences",
+    "all-statuses": "All statuses",
+    "all-severities": "All severities",
+    "empty": "No alerts for your roles.",
+    "generated-at": "Generated",
+    "severity": "Severity",
+    "type": "Type",
+    "alert": "Alert",
+    "source": "Source",
+    "email": "E-mail",
+    "status": "Status",
+    "attend": "Mark as attended",
+    "severity-option": {
+      "WARNING": "Warning",
+      "CRITICAL": "Critical"
+    },
+    "status-option": {
+      "GENERATED": "Pending",
+      "ATTENDED": "Attended"
+    },
+    "type-option": {
+      "PARAMETER_DEVIATION": "Parameter out of range",
+      "CRITICAL_FAULT": "Critical fault",
+      "RECURRING_PATTERN": "Recurring pattern",
+      "PREMATURE_FAILURE": "Premature failure"
+    },
+    "source-option": {
+      "SPRAY_SESSION": "Session",
+      "FAULT_CASE": "Fault case",
+      "COMPONENT": "Component",
+      "HVOF_SYSTEM": "HVOF system"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "Not sent",
+      "SENT": "Sent",
+      "FAILED": "Failed",
+      "NOT_CONFIGURED": "Mailchimp not configured"
+    }
+  },
+  "notification-preferences": {
+    "title": "Notification preferences",
+    "hint": "Choose which alerts you receive and through which channel. E-mails are sent through Mailchimp when the platform has it configured.",
+    "channels": "Channels",
+    "in-app": "In the platform (bell)",
+    "email": "By e-mail",
+    "minimum-email-severity": "Minimum severity for e-mail",
+    "types": "Alert types",
+    "saved": "Preferences saved."
+  },
+  "component-detail": {
+    "tab-history": "Recuperations",
+    "tab-returns": "Field returns",
+    "tab-certificates": "Quality certificates",
+    "no-recuperations": "No recuperations registered for this component.",
+    "no-certificates": "No quality certificate issued yet.",
+    "completed-at": "Completed",
+    "hourmeter-at-entry": "Hourmeter at entry",
+    "sessions": "Spray sessions",
+    "issued-at": "Issued",
+    "last-delivery": "Last delivery: WO {wo} · hourmeter {hourmeter} h"
+  },
+  "field-returns": {
+    "register": "Register field return",
+    "hint": "The service life is the hourmeter at return minus the hourmeter at entry of the recuperation that delivered the component ({delivery} h); PCR target: {target} h.",
+    "hourmeter-at-return": "Hourmeter at return (h)",
+    "hourmeter-at-delivery": "Hourmeter at delivery",
+    "returned-at": "Return date",
+    "reason": "Reason",
+    "service-life": "Service life",
+    "outcome": "PCR outcome",
+    "origin-sessions": "Origin sessions",
+    "empty": "No returns from the field registered.",
+    "outcome-option": {
+      "ACHIEVED": "PCR achieved",
+      "PREMATURE_FAILURE": "Premature failure",
+      "NOT_EVALUABLE": "Not evaluable"
+    },
+    "registered": {
+      "ACHIEVED": "Return registered: {hours} h of service life, PCR target of {target} h achieved.",
+      "PREMATURE_FAILURE": "Return registered: {hours} h of service life, below the PCR target of {target} h. The supplier's quality engineers were alerted with the origin sessions.",
+      "NOT_EVALUABLE": "Return registered: {hours} h of service life (no PCR target defined)."
+    }
+  },
+  "pcr-compliance": {
+    "title": "PCR compliance",
+    "subtitle": "Share of returned components that reached their PCR target, grouped by supplier, machine model or component type.",
+    "export": "Export CSV",
+    "from": "From",
+    "to": "To",
+    "empty": "No field returns in the period.",
+    "returned": "Returned",
+    "achieved": "PCR achieved",
+    "premature": "Premature failures",
+    "not-evaluable": "Not evaluable",
+    "rate": "Compliance",
+    "average-life": "Average service life",
+    "chart": "Outcomes per group",
+    "group-option": {
+      "SUPPLIER": "Supplier",
+      "MACHINE_MODEL": "Machine model",
+      "COMPONENT_TYPE": "Component type"
+    }
+  },
+  "session-history": {
+    "ended-at": "Ended"
+  },
+  "fault-frequency": {
+    "title": "Fault frequency",
+    "subtitle": "Fault cases by HVOF system, parameter and band in the period, most frequent first.",
+    "export": "Export CSV",
+    "empty": "No fault cases in the period.",
+    "cases": "Cases",
+    "open": "Open",
+    "recurring": "Recurring",
+    "first": "First",
+    "last": "Last",
+    "see-cases": "See cases",
+    "chart": "Top 10"
   }
 }

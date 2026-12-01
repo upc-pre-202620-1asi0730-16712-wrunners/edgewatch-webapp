@@ -11,7 +11,7 @@ import "primeflex/primeflex.css";
 import "primeicons/primeicons.css";
 import {
     Button, Card, Checkbox, Chip, Column, ConfirmDialog, ConfirmationService, DataTable, DatePicker, Dialog, Drawer,
-    FloatLabel, IconField, InputIcon, InputNumber, InputText, Menu, Menubar, Message, MultiSelect, Password,
+    FloatLabel, IconField, InputIcon, InputNumber, InputText, Menu, Menubar, Message, MultiSelect, Password, Popover,
     RadioButton, Select, SelectButton, Stepper, StepList, StepPanels, Step, StepPanel, Tab, TabList, TabPanel,
     TabPanels, Tabs, Tag, Textarea, Toast, ToastService, Toolbar, Tooltip, Accordion, AccordionPanel,
     AccordionHeader, AccordionContent, Listbox
@@ -47,6 +47,7 @@ createApp(App)
     .component("pv-message", Message)
     .component("pv-multi-select", MultiSelect)
     .component("pv-password", Password)
+    .component("pv-popover", Popover)
     .component("pv-radio-button", RadioButton)
     .component("pv-select", Select)
     .component("pv-select-button", SelectButton)

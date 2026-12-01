@@ -3,7 +3,6 @@ import {iamInterceptor, unauthorizedInterceptor} from "@/iam/infrastructure/iam.
 import i18n from "@/i18n.js";
 
 const platformApi = import.meta.env.VITE_EDGEWATCH_API_URL;
-export const mockApi = import.meta.env.VITE_MOCK_API_URL;
 
 /**
  * Centralized Axios instance for every bounded-context API.
@@ -12,7 +11,7 @@ export const mockApi = import.meta.env.VITE_MOCK_API_URL;
 export class BaseApi {
     #http;
 
-    /** @param {string} [baseURL] defaults to the EdgeWatch Platform; pass `mockApi` for contexts still served by json-server */
+    /** @param {string} [baseURL] defaults to the EdgeWatch Platform */
     constructor(baseURL = platformApi) {
         this.#http = axios.create({
             baseURL,

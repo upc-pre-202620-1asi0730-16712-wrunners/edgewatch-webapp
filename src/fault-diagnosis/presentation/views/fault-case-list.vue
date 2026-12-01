@@ -18,14 +18,24 @@ const store = useFaultDiagnosisStore();
 const equipment = useEquipmentStore();
 const iam = useIamStore();
 
-const filters = reactive({status: "open", spraySessionId: route.query.spraySessionId ? parseInt(route.query.spraySessionId) : null});
+const filters = reactive({
+    status: route.query.hvofSystemId ? null : "open",
+    spraySessionId: route.query.spraySessionId ? parseInt(route.query.spraySessionId) : null,
+    hvofSystemId: route.query.hvofSystemId ? parseInt(route.query.hvofSystemId) : null,
+    parameter: route.query.parameter ?? null,
+    recurring: false
+});
+const systemOptions = computed(() => equipment.hvofSystems.map(s => ({value: s.id, label: s.code})));
 const statusOptions = computed(() => [{value: null, label: t("fault-cases.all-statuses")}, ...FAULT_CASE_STATUSES.map(value => ({value, label: t("fault-cases.status-option." + value)}))]);
 const resolveVisible = ref(false);
 const resolving = ref(null);
 
 const load = () => store.fetchFaultCases({
     ...(filters.status ? {status: filters.status} : {}),
-    ...(filters.spraySessionId ? {spraySessionId: filters.spraySessionId} : {})
+    ...(filters.spraySessionId ? {spraySessionId: filters.spraySessionId} : {}),
+    ...(filters.hvofSystemId ? {hvofSystemId: filters.hvofSystemId} : {}),
+    ...(filters.parameter ? {parameter: filters.parameter} : {}),
+    ...(filters.recurring ? {recurring: true} : {})
 });
 watch(filters, load);
 
@@ -48,10 +58,16 @@ onMounted(() => { load(); equipment.fetchAll(); if (iam.isAdmin) iam.fetchUsersA
   <section class="p-4 md:p-5">
     <div class="flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
       <h1 class="m-0 text-3xl font-bold text-color">{{ t('fault-cases.title') }}</h1>
-      <pv-button v-if="iam.isAdmin" :label="t('fault-cases.manage-rules')" icon="pi pi-sliders-h" outlined @click="router.push({name: 'fault-diagnosis-rules'})"/>
+      <div class="flex gap-2">
+        <pv-button :label="t('fault-frequency.title')" icon="pi pi-chart-bar" outlined @click="router.push({name: 'fault-diagnosis-frequency'})"/>
+        <pv-button v-if="iam.isAdmin" :label="t('fault-cases.manage-rules')" icon="pi pi-sliders-h" outlined @click="router.push({name: 'fault-diagnosis-rules'})"/>
+      </div>
     </div>
     <div class="flex flex-wrap align-items-center gap-2 mb-3">
       <pv-select v-model="filters.status" :options="statusOptions" option-label="label" option-value="value" class="w-12rem"/>
+      <pv-select v-model="filters.hvofSystemId" :options="systemOptions" option-label="label" option-value="value" show-clear :placeholder="t('spray-sessions.filter-system')" class="w-12rem"/>
+      <pv-chip v-if="filters.parameter" :label="t('session-detail.parameter.' + filters.parameter)" removable @remove="filters.parameter = null"/>
+      <label class="flex align-items-center gap-2"><pv-checkbox v-model="filters.recurring" binary/>{{ t('fault-cases.only-recurring') }}</label>
       <pv-chip v-if="filters.spraySessionId" :label="t('fault-cases.session') + ' #' + filters.spraySessionId" removable @remove="clearSession"/>
       <pv-button icon="pi pi-refresh" text rounded v-tooltip.top="t('fault-cases.refresh')" @click="load"/>
     </div>
@@ -68,7 +84,10 @@ onMounted(() => { load(); equipment.fetchAll(); if (iam.isAdmin) iam.fetchUsersA
       <pv-column :header="t('fault-cases.system')"><template #body="{ data }">{{ systemCode(data.hvofSystemId) }}</template></pv-column>
       <pv-column :header="t('fault-cases.parameter')"><template #body="{ data }">{{ t('session-detail.parameter.' + data.parameter) }}</template></pv-column>
       <pv-column :header="t('fault-cases.band')">
-        <template #body="{ data }"><pv-tag :value="t('session-detail.band.' + data.band)" :severity="data.band === 'shutdown' ? 'danger' : 'warn'"/></template>
+        <template #body="{ data }">
+          <pv-tag :value="t('session-detail.band.' + data.band)" :severity="data.band === 'shutdown' ? 'danger' : 'warn'"/>
+          <pv-tag v-if="data.recurring" class="ml-1" :value="t('fault-cases.recurring', {count: data.occurrencesInPeriod, days: data.recurrencePeriodDays})" severity="danger" icon="pi pi-replay"/>
+        </template>
       </pv-column>
       <pv-column :header="t('fault-cases.value')"><template #body="{ data }">{{ format(data.value) }}</template></pv-column>
       <pv-column field="probableCause" :header="t('fault-cases.probable-cause')"/>

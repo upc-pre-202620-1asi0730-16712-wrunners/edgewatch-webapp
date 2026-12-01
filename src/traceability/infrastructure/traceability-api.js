@@ -21,8 +21,9 @@ export class TraceabilityApi extends BaseApi {
         this.#recuperationsEndpoint = new BaseEndpoint(this, recuperationsEndpointPath);
     }
 
-    getCustomersByOrganizationId(id) {
-        return this.#customersEndpoint.getAllBy({supplierOrganizationId: id});
+    /** GET /customers: customers of the signed-in organization (resolved from the token). */
+    getCustomers() {
+        return this.#customersEndpoint.getAll();
     }
 
     getCustomerById(id) {
@@ -57,12 +58,38 @@ export class TraceabilityApi extends BaseApi {
         return this.#componentsEndpoint.update(resource.id, resource);
     }
 
+    /** GET /recuperations: recuperations of the signed-in organization (resolved from the token). */
+    /** GET /components/{id}/history: component, recuperations (with linked sessions) and field returns. */
+    getComponentHistory(componentId) {
+        return this.#componentsEndpoint.getNested(componentId, "history");
+    }
+
+    getFieldReturnsByComponentId(componentId) {
+        return this.#componentsEndpoint.getNested(componentId, "field-returns");
+    }
+
+    /** POST /components/{id}/field-returns with {hourmeterAtReturn, returnedAt, reason} */
+    registerFieldReturn(componentId, resource) {
+        return this.#componentsEndpoint.createNested(componentId, "field-returns", resource);
+    }
+
+    /** GET /components/{id}/quality-certificates (Reporting, nested under the component) */
+    getQualityCertificatesByComponentId(componentId) {
+        return this.#componentsEndpoint.getNested(componentId, "quality-certificates");
+    }
+
     getRecuperations() {
         return this.#recuperationsEndpoint.getAll();
     }
 
-    getRecuperationsByOrganizationId(id) {
-        return this.#recuperationsEndpoint.getAllBy({supplierOrganizationId: id});
+    /** GET /customers/{id}/components */
+    getComponentsByCustomerId(customerId) {
+        return this.#customersEndpoint.getNested(customerId, "components");
+    }
+
+    /** GET /customers/{id}/recuperations */
+    getRecuperationsByCustomerId(customerId) {
+        return this.#customersEndpoint.getNested(customerId, "recuperations");
     }
 
     getRecuperationById(id) {

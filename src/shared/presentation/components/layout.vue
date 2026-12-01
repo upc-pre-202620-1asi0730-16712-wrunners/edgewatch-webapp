@@ -4,6 +4,7 @@ import {useI18n} from "vue-i18n";
 import LanguageSwitcher from "./language-switcher.vue";
 import FooterContent from "./footer-content.vue";
 import AuthenticationSection from "@/iam/presentation/components/authentication-section.vue";
+import AlertBell from "@/notifications/presentation/components/alert-bell.vue";
 import useIamStore from "@/iam/application/iam.store.js";
 
 /**
@@ -19,23 +20,26 @@ const groups = computed(() => [
     {label: t("option.home"),           to: "/home",                              icon: "pi pi-th-large",             visible: iam.isSignedIn},
     {label: t("option.quick-start"),    to: "/quick-start",                       icon: "pi pi-bolt",                 visible: iam.isSupplier},
     {label: t("option.spray-sessions"), to: "/process-monitoring/spray-sessions", icon: "pi pi-chart-line",           visible: iam.isSupplier},
-    {label: t("option.fault-cases"),    to: "/fault-diagnosis/fault-cases",       icon: "pi pi-exclamation-triangle", visible: iam.isSupplier}
+    {label: t("option.fault-cases"),    to: "/fault-diagnosis/fault-cases",       icon: "pi pi-exclamation-triangle", visible: iam.isSupplier},
+    {label: t("option.alerts"),         to: "/notifications/alerts",              icon: "pi pi-bell",                 visible: iam.isSignedIn}
   ]},
   {label: t("nav.group.traceability"), options: [
     {label: t("option.recuperations"),  to: "/traceability/recuperations",        icon: "pi pi-wrench",               visible: iam.isSupplier},
-    {label: t("option.components"),     to: "/traceability/components",           icon: "pi pi-box",                  visible: iam.isSupplier},
+    {label: t("option.components"),     to: "/traceability/components",           icon: "pi pi-box",                  visible: iam.isSignedIn},
     {label: t("option.customers"),      to: "/traceability/customers",            icon: "pi pi-building",             visible: iam.isSupplier}
   ]},
   {label: t("nav.group.equipment"), options: [
     {label: t("option.hvof-systems"),   to: "/equipment/hvof-systems",            icon: "pi pi-cog",                  visible: iam.isSupplier}
   ]},
   {label: t("nav.group.reports"), options: [
+    {label: t("option.pcr-compliance"),    to: "/reporting/pcr-compliance",        icon: "pi pi-chart-bar",            visible: iam.isSignedIn},
     {label: t("option.generated-reports"), to: "/reporting/generated",             icon: "pi pi-file-pdf",             visible: iam.isSupplier},
     {label: t("option.report-templates"),  to: "/reporting/templates",             icon: "pi pi-objects-column",       visible: iam.isSupplier}
   ]},
   {label: t("nav.group.account"), options: [
     {label: t("option.users"),          to: "/iam/users",                         icon: "pi pi-users",                visible: iam.isAdmin},
     {label: t("option.subscription"),   to: "/billing/subscription",              icon: "pi pi-credit-card",          visible: iam.isAdmin},
+    {label: t("option.notification-preferences"), to: "/notifications/preferences", icon: "pi pi-sliders-h",          visible: iam.isSignedIn},
     {label: t("option.about"),          to: "/about",                             icon: "pi pi-info-circle",          visible: true}
   ]}
 ].map(g => ({...g, options: g.options.filter(o => o.visible)})).filter(g => g.options.length));
@@ -79,6 +83,7 @@ const groups = computed(() => [
         <span class="md:hidden font-bold">EdgeWatch</span>
         <div class="flex-grow-1"></div>
         <language-switcher/>
+        <alert-bell/>
         <authentication-section/>
       </header>
       <main class="flex-grow-1">

@@ -12,7 +12,10 @@
     "fault-cases": "Casos de falla",
     "quick-start": "Puesta en marcha",
     "generated-reports": "Reportes",
-    "report-templates": "Plantillas de reporte"
+    "report-templates": "Plantillas de reporte",
+    "alerts": "Alertas",
+    "notification-preferences": "Notificaciones",
+    "pcr-compliance": "Cumplimiento PCR"
   },
   "home": {
     "title": "Bienvenido a EdgeWatch",
@@ -58,7 +61,9 @@
     "status": "Estado",
     "actions": "Acciones",
     "new": "Nuevo componente",
-    "empty": "Aún no hay componentes registrados."
+    "empty": "Aún no hay componentes registrados.",
+    "detail": "Historial y retornos",
+    "asset-owner-hint": "Componentes de todos los proveedores que recuperan piezas para tu organización, con su estado y entrega."
   },
   "component": {
     "title": "Componentes",
@@ -102,7 +107,9 @@
     "received-at": "Recibido",
     "actions": "Acciones",
     "new": "Nueva recuperación",
-    "empty": "Aún no hay órdenes de recuperación registradas."
+    "empty": "Aún no hay órdenes de recuperación registradas.",
+    "issue-certificate": "Emitir certificado de calidad",
+    "certificate-issued": "Certificado de calidad registrado: {file}. Genéralo desde Reportes generados."
   },
   "recuperation": {
     "new-title": "Nueva orden de recuperación",
@@ -171,7 +178,9 @@
     },
     "error": {
       "required": "Este campo es obligatorio"
-    }
+    },
+    "change-status": "Cambiar estado",
+    "tab-sessions": "Sesiones"
   },
   "controllers": {
     "number": "#",
@@ -182,7 +191,8 @@
     "protocols": "Protocolos",
     "actions": "Acciones",
     "new": "Nuevo controlador",
-    "empty": "Aún no hay controladores registrados."
+    "empty": "Aún no hay controladores registrados.",
+    "tags": "Archivo de tags"
   },
   "controller": {
     "new-title": "Nuevo controlador",
@@ -470,7 +480,14 @@
     "days-left": "Quedan {days} días",
     "expiring-soon": "Próxima a vencer",
     "none": "Tu organización aún no tiene una suscripción activa.",
-    "choose": "Elegir un plan"
+    "choose": "Elegir un plan",
+    "status-option": {
+      "ACTIVE": "Activa",
+      "EXPIRED": "Vencida",
+      "CANCELLED": "Cancelada"
+    },
+    "history": "Historial de suscripciones",
+    "change-plan": "Cambiar de plan"
   },
   "common": {
     "view": "Ver",
@@ -607,7 +624,9 @@
       "open": "Abierto",
       "acknowledged": "Reconocido",
       "resolved": "Resuelto"
-    }
+    },
+    "only-recurring": "Solo patrones recurrentes",
+    "recurring": "Recurrente: {count} en {days} d"
   },
   "fault-rules": {
     "title": "Reglas de falla",
@@ -641,7 +660,15 @@
     "no-fault-cases": "Aún no hay casos de falla.",
     "empty-title": "Tu planta está vacía",
     "empty-description": "Carga la planta de demostración e inicia tu primera sesión de rociado con un clic.",
-    "empty-action": "Puesta en marcha"
+    "empty-action": "Puesta en marcha",
+    "asset-owner-title": "Tus componentes recuperados",
+    "asset-owner-subtitle": "Todos los componentes recuperados para tu organización por cualquier proveedor, con su estado.",
+    "kpi-components": "Componentes",
+    "kpi-in-service": "En servicio",
+    "kpi-in-recuperation": "En recuperación",
+    "kpi-returned": "Retornados",
+    "suppliers": "Por sede",
+    "no-suppliers": "Ningún proveedor ha vinculado aún tu organización."
   },
   "nav": {
     "group": {
@@ -806,5 +833,159 @@
         "open_cases": "Casos de falla abiertos"
       }
     }
+  },
+  "controller-tags": {
+    "title": "Tags del controlador",
+    "hint": "Importa el archivo de tags exportado del PLC (CSV con columnas tagName, dataType, description o un arreglo JSON). La plataforma propone un rol, un subsistema y un parámetro para cada tag según su nombre; confirma o corrige cada mapeo para que las fallas se atribuyan a la parte correcta.",
+    "import": "Importar archivo de tags",
+    "empty": "Aún no se importan tags.",
+    "empty-file": "El archivo no tiene tags.",
+    "imported": "Archivo procesado: {count} tags en el controlador.",
+    "confirmed": "Mapeo de {tag} confirmado.",
+    "tag-name": "Tag",
+    "data-type": "Tipo",
+    "proposal": "Propuesta de la plataforma",
+    "role": "Rol",
+    "subsystem": "Subsistema",
+    "parameter": "Parámetro",
+    "status": "Mapeo",
+    "confirm": "Confirmar mapeo",
+    "pick-subsystem": "Elige un subsistema",
+    "pick-parameter": "Elige o escribe un parámetro",
+    "role-option": {
+      "ANALOG_READING": "Lectura analógica",
+      "FAULT_INDICATOR": "Indicador de falla",
+      "RECIPE_NUMBER": "Número de receta",
+      "SPRAY_ACTIVE": "Rociado activo",
+      "IGNORED": "Ignorado"
+    },
+    "status-option": {
+      "PROPOSED": "Propuesto",
+      "CONFIRMED": "Confirmado"
+    }
+  },
+  "alerts": {
+    "title": "Alertas",
+    "pending": "{count} alertas pendientes",
+    "none-pending": "Sin alertas pendientes.",
+    "see-all": "Ver todas",
+    "preferences": "Preferencias",
+    "all-statuses": "Todos los estados",
+    "all-severities": "Todas las severidades",
+    "empty": "No hay alertas para tus roles.",
+    "generated-at": "Generada",
+    "severity": "Severidad",
+    "type": "Tipo",
+    "alert": "Alerta",
+    "source": "Origen",
+    "email": "Correo",
+    "status": "Estado",
+    "attend": "Marcar como atendida",
+    "severity-option": {
+      "WARNING": "Advertencia",
+      "CRITICAL": "Crítica"
+    },
+    "status-option": {
+      "GENERATED": "Pendiente",
+      "ATTENDED": "Atendida"
+    },
+    "type-option": {
+      "PARAMETER_DEVIATION": "Parámetro fuera de rango",
+      "CRITICAL_FAULT": "Falla crítica",
+      "RECURRING_PATTERN": "Patrón recurrente",
+      "PREMATURE_FAILURE": "Falla prematura"
+    },
+    "source-option": {
+      "SPRAY_SESSION": "Sesión",
+      "FAULT_CASE": "Caso de falla",
+      "COMPONENT": "Componente",
+      "HVOF_SYSTEM": "Sistema HVOF"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "No enviado",
+      "SENT": "Enviado",
+      "FAILED": "Falló",
+      "NOT_CONFIGURED": "Mailchimp no configurado"
+    }
+  },
+  "notification-preferences": {
+    "title": "Preferencias de notificación",
+    "hint": "Elige qué alertas recibes y por qué canal. Los correos se envían por Mailchimp cuando la plataforma lo tiene configurado.",
+    "channels": "Canales",
+    "in-app": "En la plataforma (campana)",
+    "email": "Por correo",
+    "minimum-email-severity": "Severidad mínima para correo",
+    "types": "Tipos de alerta",
+    "saved": "Preferencias guardadas."
+  },
+  "component-detail": {
+    "tab-history": "Recuperaciones",
+    "tab-returns": "Retornos de campo",
+    "tab-certificates": "Certificados de calidad",
+    "no-recuperations": "No hay recuperaciones registradas para este componente.",
+    "no-certificates": "Aún no se emite un certificado de calidad.",
+    "completed-at": "Completada",
+    "hourmeter-at-entry": "Horómetro de ingreso",
+    "sessions": "Sesiones de rociado",
+    "issued-at": "Emitido",
+    "last-delivery": "Última entrega: WO {wo} · horómetro {hourmeter} h"
+  },
+  "field-returns": {
+    "register": "Registrar retorno de campo",
+    "hint": "La vida útil es el horómetro de retorno menos el horómetro de ingreso de la recuperación que entregó el componente ({delivery} h); PCR objetivo: {target} h.",
+    "hourmeter-at-return": "Horómetro de retorno (h)",
+    "hourmeter-at-delivery": "Horómetro de entrega",
+    "returned-at": "Fecha de retorno",
+    "reason": "Motivo",
+    "service-life": "Vida útil",
+    "outcome": "Resultado PCR",
+    "origin-sessions": "Sesiones de origen",
+    "empty": "No hay retornos de campo registrados.",
+    "outcome-option": {
+      "ACHIEVED": "PCR alcanzado",
+      "PREMATURE_FAILURE": "Falla prematura",
+      "NOT_EVALUABLE": "No evaluable"
+    },
+    "registered": {
+      "ACHIEVED": "Retorno registrado: {hours} h de vida útil, PCR objetivo de {target} h alcanzado.",
+      "PREMATURE_FAILURE": "Retorno registrado: {hours} h de vida útil, por debajo del PCR objetivo de {target} h. Los ingenieros de calidad del proveedor fueron alertados con las sesiones de origen.",
+      "NOT_EVALUABLE": "Retorno registrado: {hours} h de vida útil (sin PCR objetivo definido)."
+    }
+  },
+  "pcr-compliance": {
+    "title": "Cumplimiento PCR",
+    "subtitle": "Proporción de componentes retornados que alcanzaron su PCR objetivo, agrupada por proveedor, modelo de máquina o tipo de componente.",
+    "export": "Exportar CSV",
+    "from": "Desde",
+    "to": "Hasta",
+    "empty": "No hay retornos de campo en el periodo.",
+    "returned": "Retornados",
+    "achieved": "PCR alcanzado",
+    "premature": "Fallas prematuras",
+    "not-evaluable": "No evaluables",
+    "rate": "Cumplimiento",
+    "average-life": "Vida útil promedio",
+    "chart": "Resultados por grupo",
+    "group-option": {
+      "SUPPLIER": "Proveedor",
+      "MACHINE_MODEL": "Modelo de máquina",
+      "COMPONENT_TYPE": "Tipo de componente"
+    }
+  },
+  "session-history": {
+    "ended-at": "Fin"
+  },
+  "fault-frequency": {
+    "title": "Frecuencia de fallas",
+    "subtitle": "Casos de falla por sistema HVOF, parámetro y banda en el periodo, de mayor a menor.",
+    "export": "Exportar CSV",
+    "empty": "No hay casos de falla en el periodo.",
+    "cases": "Casos",
+    "open": "Abiertos",
+    "recurring": "Recurrentes",
+    "first": "Primero",
+    "last": "Último",
+    "see-cases": "Ver casos",
+    "chart": "Top 10"
   }
 }

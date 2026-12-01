@@ -49,8 +49,9 @@ export class IamApi extends BaseApi {
         return this.#organizationsEndpoint.getById(id);
     }
 
-    getUsersByOrganizationId(organizationId) {
-        return this.#usersEndpoint.getAllBy({organizationId});
+    /** GET /users: users of the signed-in organization (resolved from the token). */
+    getUsers() {
+        return this.#usersEndpoint.getAll();
     }
 
     /** PUT /users/{id}/roles with [{roleId}] */

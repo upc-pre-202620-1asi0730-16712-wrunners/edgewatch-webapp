@@ -4,6 +4,7 @@ const hvofSystemList = () => import("./views/hvof-system-list.vue");
 const hvofSystemForm = () => import("./views/hvof-system-form.vue");
 const hvofSystemDetail = () => import("./views/hvof-system-detail.vue");
 const controllerForm = () => import("./views/controller-form.vue");
+const controllerTagList = () => import("./views/controller-tag-list.vue");
 const hvofSubsystemForm = () => import("./views/hvof-subsystem-form.vue");
 const hvofPartForm = () => import("./views/hvof-part-form.vue");
 const recipeForm = () => import("./views/recipe-form.vue");
@@ -19,6 +20,7 @@ const equipmentRoutes = [
     {path: "hvof-systems/:id/edit",                              name: "equipment-hvof-system-edit",   component: hvofSystemForm,    meta: {title: "Edit HVOF System", roles: EQUIPMENT_MANAGERS}},
     {path: "hvof-systems/:id/controllers/new",                   name: "equipment-controller-new",     component: controllerForm,    meta: {title: "New Controller", roles: EQUIPMENT_MANAGERS}},
     {path: "hvof-systems/:id/controllers/:controllerId/edit",    name: "equipment-controller-edit",    component: controllerForm,    meta: {title: "Edit Controller", roles: EQUIPMENT_MANAGERS}},
+    {path: "hvof-systems/:id/controllers/:controllerId/tags",    name: "equipment-controller-tags",    component: controllerTagList, meta: {title: "Controller Tags"}},
     {path: "hvof-systems/:id/subsystems/new",                    name: "equipment-subsystem-new",      component: hvofSubsystemForm, meta: {title: "New Subsystem", roles: EQUIPMENT_MANAGERS}},
     {path: "hvof-systems/:id/subsystems/:subsystemId/edit",      name: "equipment-subsystem-edit",     component: hvofSubsystemForm, meta: {title: "Edit Subsystem", roles: EQUIPMENT_MANAGERS}},
     {path: "hvof-systems/:id/subsystems/:subsystemId/parts/new", name: "equipment-part-new",           component: hvofPartForm,      meta: {title: "New Part", roles: EQUIPMENT_MANAGERS}},

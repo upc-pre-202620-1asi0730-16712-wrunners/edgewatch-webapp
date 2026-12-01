@@ -10,9 +10,4 @@ export class SubscriptionAssembler {
         const resources = response.data instanceof Array ? response.data : response.data["subscriptions"];
         return resources.map(resource => this.toEntityFromResource(resource));
     }
-
-    static toResourceFromEntity(entity) {
-        const {daysToExpiry, isActive, ...resource} = entity;
-        return {...resource};
-    }
 }

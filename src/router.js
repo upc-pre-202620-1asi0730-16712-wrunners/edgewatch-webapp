@@ -6,6 +6,7 @@ import faultDiagnosisRoutes from "@/fault-diagnosis/presentation/fault-diagnosis
 import reportingRoutes from "@/reporting/presentation/reporting-routes.js";
 import iamRoutes from "@/iam/presentation/iam-routes.js";
 import billingRoutes from "@/billing/presentation/billing-routes.js";
+import notificationsRoutes from "@/notifications/presentation/notifications-routes.js";
 import {authenticationGuard} from "@/iam/infrastructure/authentication.guard.js";
 
 const home = () => import("@/shared/presentation/views/home.vue");
@@ -19,13 +20,14 @@ const routes = [
     {path: "/quick-start",        name: "quick-start",        component: quickStart,    meta: {title: "Quick Start", requiresSupplier: true}},
     {path: "/about",              name: "about",              component: about,         meta: {title: "About"}},
     {path: "/terms",              name: "terms",              component: termsAndConditions, meta: {title: "Terms & Conditions"}},
-    {path: "/traceability",       name: "traceability",       meta: {requiresSupplier: true}, children: traceabilityRoutes},
+    {path: "/traceability",       name: "traceability",       children: traceabilityRoutes},
     {path: "/equipment",          name: "equipment",          meta: {requiresSupplier: true}, children: equipmentRoutes},
     {path: "/process-monitoring", name: "process-monitoring", meta: {requiresSupplier: true}, children: processMonitoringRoutes},
     {path: "/fault-diagnosis",    name: "fault-diagnosis",    meta: {requiresSupplier: true}, children: faultDiagnosisRoutes},
-    {path: "/reporting",          name: "reporting",          meta: {requiresSupplier: true}, children: reportingRoutes},
+    {path: "/reporting",          name: "reporting",          children: reportingRoutes},
     {path: "/iam",                name: "iam",                children: iamRoutes},
     {path: "/billing",            name: "billing",            children: billingRoutes},
+    {path: "/notifications",      name: "notifications",      children: notificationsRoutes},
     {path: "/",                   name: "default",            redirect: "/home"},
     {path: "/:pathMatch(.*)*",    name: "not-found",          component: pageNotFound,  meta: {title: "Page Not Found"}}
 ];

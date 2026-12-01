@@ -1,11 +1,12 @@
-import {BaseApi, mockApi} from "@/shared/infrastructure/base-api.js";
+import {BaseApi} from "@/shared/infrastructure/base-api.js";
 import {BaseEndpoint} from "@/shared/infrastructure/base-endpoint.js";
 
 const plansEndpointPath = import.meta.env.VITE_PLANS_ENDPOINT_PATH;
 const subscriptionsEndpointPath = import.meta.env.VITE_SUBSCRIPTIONS_ENDPOINT_PATH;
 
 /**
- * API gateway of the Billing bounded context. Billing is not part of the platform yet, so it is served by the fake API.
+ * API gateway of the Billing bounded context (EdgeWatch Platform).
+ * The subscriptions collection is always the signed-in user's organization: the platform resolves it from the token.
  * @extends BaseApi
  */
 export class BillingApi extends BaseApi {
@@ -13,7 +14,7 @@ export class BillingApi extends BaseApi {
     #subscriptionsEndpoint;
 
     constructor() {
-        super(mockApi);
+        super();
         this.#plansEndpoint = new BaseEndpoint(this, plansEndpointPath);
         this.#subscriptionsEndpoint = new BaseEndpoint(this, subscriptionsEndpointPath);
     }
@@ -22,11 +23,13 @@ export class BillingApi extends BaseApi {
         return this.#plansEndpoint.getAll();
     }
 
-    getSubscriptionsByOrganizationId(organizationId) {
-        return this.#subscriptionsEndpoint.getAllBy({organizationId});
+    /** GET /subscriptions: subscriptions of the signed-in user's organization, newest first. */
+    getSubscriptions() {
+        return this.#subscriptionsEndpoint.getAll();
     }
 
-    createSubscription(resource) {
-        return this.#subscriptionsEndpoint.create(resource);
+    /** POST /subscriptions with {planId}: one-year subscription; the previous active one is cancelled by the platform. */
+    selectPlan(planId) {
+        return this.#subscriptionsEndpoint.create({planId});
     }
 }

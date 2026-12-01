@@ -2,8 +2,11 @@ import {defineStore} from "pinia";
 import {computed, ref} from "vue";
 import {TraceabilityApi} from "@/traceability/infrastructure/traceability-api.js";
 import {CustomerAssembler} from "@/traceability/infrastructure/customer.assembler.js";
+import {FieldReturnAssembler} from "@/traceability/infrastructure/field-return.assembler.js";
+import {GeneratedReportAssembler} from "@/reporting/infrastructure/generated-report.assembler.js";
 import {ComponentAssembler} from "@/traceability/infrastructure/component.assembler.js";
 import {RecuperationAssembler} from "@/traceability/infrastructure/recuperation.assembler.js";
+import {errorMessageOf} from "@/shared/infrastructure/base-api.js";
 import useIamStore from "@/iam/application/iam.store.js";
 
 const traceabilityApi = new TraceabilityApi();
@@ -22,17 +25,20 @@ const useTraceabilityStore = defineStore("traceability", () => {
     const recuperations = ref([]);
     const recuperationsLoaded = ref(false);
     const errors = ref([]);
+    const lastError = ref(null);
+    const componentHistory = ref(null);
+    const componentCertificates = ref([]);
 
     const customersCount = computed(() => customersLoaded.value ? customers.value.length : 0);
-    /** Components that belong to the customers of the signed-in organization. */
-    const organizationComponents = computed(() => components.value.filter(c => customers.value.some(customer => customer.id === c.customerId)));
+    /** Components visible to the signed-in organization: the platform already scopes GET /components (supplier's customers or linked customers of an asset owner). */
+    const organizationComponents = computed(() => components.value);
     const componentsCount = computed(() => componentsLoaded.value ? organizationComponents.value.length : 0);
     const openRecuperations = computed(() => recuperations.value.filter(r => r.isOpen));
 
     function fetchCustomers() {
         const organizationId = useIamStore().organizationId;
         if (!organizationId) return Promise.resolve();
-        return traceabilityApi.getCustomersByOrganizationId(organizationId).then(response => {
+        return traceabilityApi.getCustomers().then(response => {
             customers.value = CustomerAssembler.toEntitiesFromResponse(response);
             customersLoaded.value = true;
         }).catch(error => { errors.value.push(error); return null; });
@@ -113,7 +119,7 @@ const useTraceabilityStore = defineStore("traceability", () => {
     function fetchRecuperations() {
         const organizationId = useIamStore().organizationId;
         if (!organizationId) return Promise.resolve();
-        return traceabilityApi.getRecuperationsByOrganizationId(organizationId).then(response => {
+        return traceabilityApi.getRecuperations().then(response => {
             recuperations.value = RecuperationAssembler.toEntitiesFromResponse(response);
             recuperationsLoaded.value = true;
         }).catch(error => { errors.value.push(error); return null; });
@@ -155,6 +161,38 @@ const useTraceabilityStore = defineStore("traceability", () => {
     }
 
     /** Loads the three collections once; used by views that need all of them. */
+    /** US17: component, recuperations and field returns in one call; null when the component is not visible. */
+    function fetchComponentHistory(componentId) {
+        lastError.value = null;
+        return traceabilityApi.getComponentHistory(componentId).then(response => {
+            const {component, recuperations, fieldReturns} = response.data;
+            componentHistory.value = {
+                component: ComponentAssembler.toEntityFromResource(component),
+                recuperations: recuperations.map(r => RecuperationAssembler.toEntityFromResource(r)),
+                fieldReturns: fieldReturns.map(f => FieldReturnAssembler.toEntityFromResource(f))
+            };
+            return componentHistory.value;
+        }).catch(error => { console.error(error); lastError.value = errorMessageOf(error); componentHistory.value = null; return null; });
+    }
+
+    /** US41: quality certificates issued for the component (visible to the supplier and the linked asset owner). */
+    function fetchComponentCertificates(componentId) {
+        return traceabilityApi.getQualityCertificatesByComponentId(componentId)
+            .then(response => { componentCertificates.value = GeneratedReportAssembler.toEntitiesFromResponse(response); return componentCertificates.value; })
+            .catch(error => { console.error(error); componentCertificates.value = []; return []; });
+    }
+
+    /** US40: registers the return of a delivered component; null (and lastError) when the platform refuses it. */
+    function registerFieldReturn(componentId, data) {
+        lastError.value = null;
+        return traceabilityApi.registerFieldReturn(componentId, FieldReturnAssembler.toRegisterResource(data)).then(response => {
+            const created = FieldReturnAssembler.toEntityFromResource(response.data);
+            const index = components.value.findIndex(c => c.id === componentId);
+            if (index !== -1) components.value[index].status = "RETURNED";
+            return created;
+        }).catch(error => { console.error(error); lastError.value = errorMessageOf(error); return null; });
+    }
+
     /** Loads the collections that are not loaded yet; resolves when all of them are available. */
     function fetchAll() {
         return Promise.all([
@@ -169,7 +207,8 @@ const useTraceabilityStore = defineStore("traceability", () => {
         recuperations, recuperationsLoaded, openRecuperations, errors,
         fetchCustomers, getCustomerById, customerNameOf, addCustomer, updateCustomer, deleteCustomer,
         fetchComponents, getComponentById, componentSerialOf, addComponent, updateComponent,
-        fetchRecuperations, getRecuperationById, addRecuperation, updateRecuperation, patchRecuperation, fetchAll
+        fetchRecuperations, getRecuperationById, addRecuperation, updateRecuperation, patchRecuperation, fetchAll,
+        lastError, componentHistory, componentCertificates, fetchComponentHistory, fetchComponentCertificates, registerFieldReturn
     };
 });
 
